@@ -14,7 +14,7 @@
 - 🚀 Building practical projects and exploring AI-powered development workflows.
 - 🏆 Participated in **Smart India Hackathon (SIH)**.
 - 🧠 Interested in the intersection of business, technology, and product development.
-- 🤝 Always open to learning, collaboration, and new opportunities.
+- 🤝 Always open to learning, collaboration, and new opportunities
 
 ---
 
