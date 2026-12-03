@@ -6,7 +6,7 @@
 
 ---
 
-## 👨‍💻 About 
+## 👨‍💻 About Me :
 
 - 🎓 First-year B.Tech student specializing in **Computer Science & Engineering ( CORE )**.
 - 💻 Interested in software development, artificial intelligence, and modern web technologies.
