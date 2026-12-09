@@ -48,7 +48,7 @@
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
 </p>
 
-### Development & Design
+### Development & Design :
 <p>
   <img src="https://img.shields.io/badge/Frontend_Development-239120?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Full_Stack_Development-1572B6?style=for-the-badge" />
