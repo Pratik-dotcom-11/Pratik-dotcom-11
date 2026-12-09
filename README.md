@@ -90,7 +90,7 @@
 
 ---
 
-## 🎯 Current Goals
+## 🎯 Current Goals :
 
 - Strengthen my programming fundamentals.
 - Improve my full-stack development skills.
