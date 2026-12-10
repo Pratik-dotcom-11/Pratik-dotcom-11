@@ -74,7 +74,7 @@
 
 ---
 
-## 🔥 Contribution Streak
+## 🔥 Contribution Streak :
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=Pratik-dotcom-11&theme=tokyonight&hide_border=true" />
