@@ -79,7 +79,23 @@
 <h2 align="center">🔥 GitHub Contribution Dashboard</h2>
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Pratik-dotcom-11&theme=tokyonight&hide_border=true&background=0D1117&stroke=30363D&ring=58A6FF&fire=FF9B50&currStreakLabel=C9D1D9&sideLabels=8B949E&currStreakNum=FFFFFF&sideNums=58A6FF&dates=8B949E" width="100%" alt="GitHub Contribution Streak"/>
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Pratik-dotcom-11&theme=github_dark" width="100%" alt="GitHub Profile Contribution Summary" />
+</p>
+
+<p align="center">
+  <img height="185" src="https://github-readme-stats-fast.vercel.app/api?username=Pratik-dotcom-11&show_icons=true&include_all_commits=true&count_private=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=FF9B50&border_color=30363D&hide_border=false" alt="GitHub Stats" />
+  &nbsp;
+  <img height="185" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Pratik-dotcom-11&layout=compact&langs_count=6&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&border_color=30363D&hide_border=false" alt="Top Languages" />
+</p>
+
+<p align="center">
+  <img height="185" src="https://streak-stats.demolab.com/?user=Pratik-dotcom-11&theme=tokyonight&hide_border=false&background=0D1117&border=30363D&stroke=30363D&ring=58A6FF&fire=FF9B50&currStreakLabel=C9D1D9&sideLabels=8B949E&currStreakNum=FFFFFF&sideNums=58A6FF&dates=8B949E" alt="GitHub Contribution Streak" />
+  &nbsp;
+  <img height="185" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Pratik-dotcom-11&theme=github_dark&utcOffset=5.5" alt="Productive Coding Hours (IST)" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Pratik-dotcom-11&bg_color=0D1117&color=C9D1D9&line=58A6FF&point=FF9B50&area=true&area_color=58A6FF&hide_border=true&radius=6&custom_title=30-Day%20Contribution%20Activity" width="100%" alt="30-Day Contribution Activity Graph" />
 </p>
 
 ---
@@ -124,5 +140,4 @@
   ⭐ Keep Exploring | Keep Building | Keep Innovating ⭐
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:007CF0,100:00DFD8&height=120&section=footer" /></div>
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:007CF0,100:00DFD8&height=120&section=footer" />
