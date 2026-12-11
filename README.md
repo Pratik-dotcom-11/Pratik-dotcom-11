@@ -125,3 +125,40 @@
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:007CF0,100:00DFD8&height=120&section=footer" /></div>
+
+
+<div align="center">
+
+# 🔥 GitHub Contribution Dashboard
+
+### My Coding Journey • Consistency • Growth
+
+<img src="assets/contribution-dashboard.svg" width="100%" alt="GitHub Contribution Dashboard"/>
+
+<br/>
+
+![Profile Views](https://komarev.com/ghpvc/?username=Pratik-dotcom-11&style=for-the-badge&color=blueviolet)
+![GitHub followers](https://img.shields.io/github/followers/Pratik-dotcom-11?style=for-the-badge&color=blue)
+![GitHub stars](https://img.shields.io/github/stars/Pratik-dotcom-11?style=for-the-badge&color=yellow)
+
+---
+
+### 📊 Contribution Activity
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Pratik-dotcom-11&theme=react-dark&hide_border=true&area=true" width="100%" alt="Contribution Activity Graph"/>
+
+---
+
+### 💻 My GitHub Statistics
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Pratik-dotcom-11&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github"/>
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pratik-dotcom-11&layout=compact&theme=tokyonight&hide_border=true"/>
+
+---
+
+### ⚡ Consistency is the Key
+
+**One commit at a time. One project at a time. One step closer to mastery.**
+
+</div>
