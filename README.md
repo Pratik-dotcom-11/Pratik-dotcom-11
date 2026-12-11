@@ -102,7 +102,7 @@
 
 ---
 
-### 💡 Developer Quote :
+### 💡 Developer Quote 
 
 <p align="center">
   <i>"Great things are built one line of code at a time."</i>
