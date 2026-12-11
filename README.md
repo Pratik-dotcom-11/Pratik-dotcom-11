@@ -37,7 +37,7 @@
 
 ---
 
-## 🛠️ Tech Stack & Tools :
+## 🛠️ Tech Stack & Tools 
 
 ### Programming Languages :
 <p>
