@@ -74,10 +74,12 @@
 
 ---
 
-## 🔥 Contribution Streak :
+<!-- CONTRIBUTION DASHBOARD -->
+
+<h2 align="center">🔥 GitHub Contribution Dashboard</h2>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Pratik-dotcom-11&theme=tokyonight&hide_border=true" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Pratik-dotcom-11&theme=tokyonight&hide_border=true&background=0D1117&stroke=30363D&ring=58A6FF&fire=FF9B50&currStreakLabel=C9D1D9&sideLabels=8B949E&currStreakNum=FFFFFF&sideNums=58A6FF&dates=8B949E" width="100%" alt="GitHub Contribution Streak"/>
 </p>
 
 ---
