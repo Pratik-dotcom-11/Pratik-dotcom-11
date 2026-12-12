@@ -106,14 +106,6 @@
   <img src="./assets/live-tracker.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
-<p align="center">
-  <img src="./assets/live-heatmap.svg" width="100%" alt="Live 52-Week Contribution Matrix" />
-</p>
-
-<p align="center">
-  <img src="./assets/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub Contribution Snake" />
-</p>
-
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
 
 <div align="center">
@@ -130,7 +122,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 30 minutes via GitHub Actions • Last sync: <b>Dec 12, 2026 • 09:52 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 30 minutes via GitHub Actions • Last sync: <b>Dec 12, 2026 • 09:57 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 

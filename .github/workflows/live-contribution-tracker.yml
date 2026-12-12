@@ -48,16 +48,6 @@ jobs:
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Generate Animated Neon Contribution Snake
-        if: steps.tracker.outputs.changed == 'true'
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/github-contribution-grid-snake-dark.svg?palette=github-dark&color_dots=#161D31,#3B1D6E,#7C3AED,#EC4899,#38BDF8&color_snake=#38BDF8
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-
       - name: Commit & Push Live Dashboard Updates
         if: steps.tracker.outputs.changed == 'true'
         run: |

@@ -1,0 +1,13 @@
+{
+  "name": "pratik-github-profile-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check scripts/update-tracker.mjs",
+    "lint": "node --check server.mjs && node --check scripts/update-tracker.mjs",
+    "sync": "FORCE_UPDATE=true node scripts/update-tracker.mjs"
+  }
+}

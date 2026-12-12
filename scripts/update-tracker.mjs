@@ -587,182 +587,6 @@ function buildLiveTrackerSvg(stats, meta) {
 </svg>`;
 }
 
-function buildHeatmapSvg(stats) {
-  const W = 900;
-  const H = 205;
-  const cellSize = 12;
-  const gap = 3.5;
-  const step = cellSize + gap;
-  const startX = 48;
-  const startY = 66;
-
-  // Group days into columns (weeks starting on Sunday)
-  const weeks = [];
-  let currentWeek = new Array(7).fill(null);
-  for (const d of stats.days) {
-    if (d.weekday === 0 && currentWeek.some((x) => x !== null)) {
-      weeks.push(currentWeek);
-      currentWeek = new Array(7).fill(null);
-    }
-    currentWeek[d.weekday] = d;
-  }
-  if (currentWeek.some((x) => x !== null)) {
-    weeks.push(currentWeek);
-  }
-  // Keep latest 53 weeks max so it fits cleanly inside 900px
-  const displayWeeks = weeks.slice(-53);
-
-  const colors = ["#161D31", "#3B1D6E", "#7C3AED", "#EC4899", "#38BDF8"];
-
-  let monthLabels = "";
-  let lastMonth = -1;
-  const cells = [];
-
-  displayWeeks.forEach((week, wi) => {
-    const x = +(startX + wi * step).toFixed(1);
-    const firstValid = week.find((d) => d !== null);
-    if (firstValid) {
-      const m = Number(firstValid.date.split("-")[1]) - 1;
-      if (m !== lastMonth && wi > 0) {
-        monthLabels += `<text x="${x}" y="${startY - 10}" fill="#94A3B8" font-size="10" font-weight="600">${MONTHS[m]}</text>`;
-        lastMonth = m;
-      } else if (wi === 0) {
-        lastMonth = m;
-      }
-    }
-
-    week.forEach((d, di) => {
-      if (!d) return;
-      const y = +(startY + di * step).toFixed(1);
-      const lvl = Math.min(4, Math.max(0, d.level));
-      const fill = colors[lvl];
-      const pulseClass = lvl === 4 ? ' class="hot-cell"' : "";
-      cells.push(
-        `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${fill}"${pulseClass}><title>${d.date}: ${d.count} contribution${d.count === 1 ? "" : "s"}</title></rect>`
-      );
-    });
-  });
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
-  <defs>
-    <linearGradient id="hmBg" x1="0" y1="0" x2="900" y2="205" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090D16" />
-      <stop offset="100%" stop-color="#13112B" />
-    </linearGradient>
-    <linearGradient id="hmBorder" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#EC4899" />
-    </linearGradient>
-    <style>
-      text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif; }
-      @keyframes cellPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.65; }
-      }
-      .hot-cell {
-        animation: cellPulse 2.4s ease-in-out infinite;
-      }
-    </style>
-  </defs>
-
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="url(#hmBg)" stroke="url(#hmBorder)" stroke-width="1.25" />
-
-  <text x="24" y="31" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.2">LIVE 52-WEEK CONTRIBUTION MATRIX</text>
-  <text x="292" y="31" fill="#94A3B8" font-size="11.5">• <tspan fill="#E2E8F0" font-weight="700">${stats.activeDaysYear}</tspan> active days • <tspan fill="#EC4899" font-weight="700">${stats.activeDays30}/30</tspan> days this month</text>
-
-  <!-- Legend -->
-  <text x="726" y="30" fill="#64748B" font-size="10.5">Less</text>
-  <rect x="756" y="21" width="11" height="11" rx="2.5" fill="${colors[0]}" />
-  <rect x="771" y="21" width="11" height="11" rx="2.5" fill="${colors[1]}" />
-  <rect x="786" y="21" width="11" height="11" rx="2.5" fill="${colors[2]}" />
-  <rect x="801" y="21" width="11" height="11" rx="2.5" fill="${colors[3]}" />
-  <rect x="816" y="21" width="11" height="11" rx="2.5" fill="${colors[4]}" />
-  <text x="833" y="30" fill="#64748B" font-size="10.5">More</text>
-
-  <!-- Weekday labels -->
-  <text x="20" y="${startY + step * 1 + 9}" fill="#64748B" font-size="9.5">Mon</text>
-  <text x="20" y="${startY + step * 3 + 9}" fill="#64748B" font-size="9.5">Wed</text>
-  <text x="20" y="${startY + step * 5 + 9}" fill="#64748B" font-size="9.5">Fri</text>
-
-  ${monthLabels}
-  ${cells.join("\n  ")}
-
-  <text x="24" y="191" fill="#64748B" font-size="10">Auto-updates on every GitHub push &amp; every 30 minutes via GitHub Actions</text>
-  <text x="876" y="191" text-anchor="end" fill="#8B5CF6" font-size="10" font-weight="600">${stats.totalContributions} total contributions</text>
-</svg>`;
-}
-
-function buildInitialSnakeSvg(stats) {
-  // Clean animated neon snake cruising across the user's real contribution grid as an initial asset
-  // (GitHub Actions also runs Platane/snk to regenerate this SVG on every workflow run.)
-  const W = 900;
-  const H = 165;
-  const cellSize = 12;
-  const gap = 3.5;
-  const step = cellSize + gap;
-  const startX = 38;
-  const startY = 34;
-
-  const weeks = [];
-  let currentWeek = new Array(7).fill(null);
-  for (const d of stats.days) {
-    if (d.weekday === 0 && currentWeek.some((x) => x !== null)) {
-      weeks.push(currentWeek);
-      currentWeek = new Array(7).fill(null);
-    }
-    currentWeek[d.weekday] = d;
-  }
-  if (currentWeek.some((x) => x !== null)) weeks.push(currentWeek);
-  const displayWeeks = weeks.slice(-53);
-  const colors = ["#161D31", "#3B1D6E", "#7C3AED", "#EC4899", "#38BDF8"];
-
-  const gridCells = [];
-  displayWeeks.forEach((week, wi) => {
-    const x = +(startX + wi * step).toFixed(1);
-    week.forEach((d, di) => {
-      if (!d) return;
-      const y = +(startY + di * step).toFixed(1);
-      gridCells.push(`<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${colors[Math.min(4, d.level)]}" opacity="0.88" />`);
-    });
-  });
-
-  // Serpentine SVG path covering the grid rows
-  const left = startX + 6;
-  const right = startX + (displayWeeks.length - 1) * step + 6;
-  const r0 = startY + 6;
-  const r2 = startY + step * 2 + 6;
-  const r4 = startY + step * 4 + 6;
-  const r6 = startY + step * 6 + 6;
-  const pathD = `M ${left} ${r0} L ${right} ${r0} L ${right} ${r2} L ${left} ${r2} L ${left} ${r4} L ${right} ${r4} L ${right} ${r6} L ${left} ${r6}`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
-  <defs>
-    <linearGradient id="snkGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#A855F7" />
-      <stop offset="100%" stop-color="#EC4899" />
-    </linearGradient>
-    <filter id="snkGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="3" result="b" />
-      <feMerge>
-        <feMergeNode in="b" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="#090D16" stroke="#312E81" stroke-width="1.2" />
-  <text x="38" y="21" fill="#A855F7" font-family="Segoe UI, Ubuntu, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">CONTRIBUTION SNAKE • LIVE ANIMATION</text>
-  ${gridCells.join("\n  ")}
-  <path d="${pathD}" stroke="url(#snkGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="110 3500" filter="url(#snkGlow)">
-    <animate attributeName="stroke-dashoffset" from="110" to="-3400" dur="14s" repeatCount="indefinite" />
-  </path>
-  <circle r="6" fill="#FFFFFF" filter="url(#snkGlow)">
-    <animateMotion dur="14s" repeatCount="indefinite" path="${pathD}" />
-  </circle>
-</svg>`;
-}
-
 function buildReadmeLiveSection(stats, recentCommits, meta) {
   const commitRows =
     recentCommits.length > 0
@@ -791,14 +615,6 @@ function buildReadmeLiveSection(stats, recentCommits, meta) {
 
 <p align="center">
   <img src="./assets/live-tracker.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
-</p>
-
-<p align="center">
-  <img src="./assets/live-heatmap.svg" width="100%" alt="Live 52-Week Contribution Matrix" />
-</p>
-
-<p align="center">
-  <img src="./assets/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub Contribution Snake" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -873,8 +689,6 @@ async function main() {
 
   const statePath = path.join(ASSETS_DIR, "tracker-state.json");
   const trackerSvgPath = path.join(ASSETS_DIR, "live-tracker.svg");
-  const heatmapSvgPath = path.join(ASSETS_DIR, "live-heatmap.svg");
-  const snakePath = path.join(ASSETS_DIR, "github-contribution-grid-snake-dark.svg");
 
   const nextState = {
     totalContributions: stats.totalContributions,
@@ -890,8 +704,7 @@ async function main() {
   };
 
   const forceUpdate = process.env.FORCE_UPDATE === "true";
-  const assetsExist =
-    fs.existsSync(trackerSvgPath) && fs.existsSync(heatmapSvgPath) && fs.existsSync(snakePath);
+  const assetsExist = fs.existsSync(trackerSvgPath);
 
   if (!forceUpdate && assetsExist && fs.existsSync(statePath)) {
     try {
@@ -905,12 +718,8 @@ async function main() {
     }
   }
 
-  // Write live animated SVGs & state snapshot
+  // Write live animated tracker SVG & state snapshot
   fs.writeFileSync(trackerSvgPath, buildLiveTrackerSvg(stats, meta), "utf8");
-  fs.writeFileSync(heatmapSvgPath, buildHeatmapSvg(stats), "utf8");
-  if (!fs.existsSync(snakePath)) {
-    fs.writeFileSync(snakePath, buildInitialSnakeSvg(stats), "utf8");
-  }
   fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + "\n", "utf8");
 
   // Update README between markers if present
