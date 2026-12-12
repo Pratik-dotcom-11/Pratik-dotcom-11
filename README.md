@@ -110,9 +110,7 @@
   <img src="./assets/live-heatmap.svg" width="100%" alt="Live 52-Week Contribution Matrix" />
 </p>
 
-<p align="center">
-  <img src="./assets/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub Contribution Snake" />
-</p>
+
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
 
