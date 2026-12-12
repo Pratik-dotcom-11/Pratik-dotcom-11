@@ -2,8 +2,8 @@ name: Live Contribution Tracker
 
 on:
   schedule:
-    # Auto-check for new commits & contributions across all repos every 10 minutes
-    - cron: "*/10 * * * *"
+    # Staggered 15-minute offset schedule (avoids :00/:10 GitHub Actions cron load shedding)
+    - cron: "7,22,37,52 * * * *"
   push:
     branches:
       - main
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   update-live-dashboard:
     runs-on: ubuntu-latest
-    if: github.actor != 'github-actions[bot]'
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
@@ -39,13 +39,13 @@ jobs:
           GITHUB_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
-          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'repository_dispatch' }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             sleep 20
           fi
           node scripts/update-tracker.mjs
-          if git diff --quiet assets/tracker-state.json && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "${{ github.event_name }}" != "push" ]; then
+          if git diff --quiet assets/tracker-state.json && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "${{ github.event_name }}" != "push" ] && [ "${{ github.event_name }}" != "repository_dispatch" ]; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT

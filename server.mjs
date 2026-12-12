@@ -434,6 +434,34 @@ function buildPreviewPage(readmeHtml, state) {
         syncBtn.textContent = "Sync Live GitHub Data";
       }
     });
+
+    // Auto-poll live tracker state every 20s and refresh preview whenever new commits arrive
+    let knownTotal = ${JSON.stringify(state?.totalContributions ?? null)};
+    let knownToday = ${JSON.stringify(state?.todayCount ?? null)};
+    let knownSha = ${JSON.stringify(state?.latestCommitSha ?? null)};
+
+    setInterval(async () => {
+      try {
+        const res = await fetch("/api/state", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const s = data.state;
+        if (!s) return;
+        if (
+          s.totalContributions !== knownTotal ||
+          s.todayCount !== knownToday ||
+          s.latestCommitSha !== knownSha
+        ) {
+          knownTotal = s.totalContributions;
+          knownToday = s.todayCount;
+          knownSha = s.latestCommitSha;
+          showToast("New GitHub commit detected (" + s.totalContributions + " total). Refreshing...");
+          setTimeout(() => window.location.reload(), 650);
+        }
+      } catch {
+        // Ignore transient network polling failures
+      }
+    }, 20000);
   </script>
 </body>
 </html>`;
@@ -448,29 +476,60 @@ function readTrackerState() {
   }
 }
 
-const server = http.createServer((req, res) => {
-  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
-  const pathname = decodeURIComponent(url.pathname);
+let syncInFlight = null;
+let lastSyncCheckAt = 0;
 
-  if (req.method === "POST" && pathname === "/api/sync") {
+function runTrackerSync(force = false) {
+  if (syncInFlight) return syncInFlight;
+  syncInFlight = new Promise((resolve, reject) => {
     execFile(
       process.execPath,
       [path.join(ROOT_DIR, "scripts", "update-tracker.mjs")],
       {
         cwd: ROOT_DIR,
-        env: { ...process.env, FORCE_UPDATE: "true" },
+        env: { ...process.env, ...(force ? { FORCE_UPDATE: "true" } : {}) },
         timeout: 30000,
       },
       (err, stdout, stderr) => {
+        lastSyncCheckAt = Date.now();
+        syncInFlight = null;
         if (err) {
-          res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
-          res.end(JSON.stringify({ error: stderr || err.message }));
+          reject(new Error(stderr || err.message));
           return;
         }
-        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-        res.end(JSON.stringify({ ok: true, output: stdout.trim(), state: readTrackerState() }));
+        resolve(stdout.trim());
       }
     );
+  });
+  return syncInFlight;
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+  const pathname = decodeURIComponent(url.pathname);
+
+  if (req.method === "GET" && pathname === "/api/state") {
+    if (Date.now() - lastSyncCheckAt > 45000) {
+      runTrackerSync(false).catch(() => {});
+    }
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    });
+    res.end(JSON.stringify({ ok: true, state: readTrackerState(), lastCheckedAt: lastSyncCheckAt }));
+    return;
+  }
+
+  if (req.method === "POST" && pathname === "/api/sync") {
+    runTrackerSync(true)
+      .then((output) => {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ ok: true, output, state: readTrackerState() }));
+      })
+      .catch((err) => {
+        res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ error: err.message }));
+      });
     return;
   }
 
@@ -492,6 +551,9 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
+    if (Date.now() - lastSyncCheckAt > 30000) {
+      runTrackerSync(false).catch(() => {});
+    }
     const md = fs.existsSync(README_PATH) ? fs.readFileSync(README_PATH, "utf8") : "# README.md not found";
     const rendered = renderMarkdownToHtml(md);
     const html = buildPreviewPage(rendered, readTrackerState());
@@ -509,4 +571,9 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`GitHub Profile Live Preview Server running at http://localhost:${PORT}`);
+  // Sync immediately on boot and every 45 seconds in background
+  runTrackerSync(false).catch(() => {});
+  setInterval(() => {
+    runTrackerSync(false).catch(() => {});
+  }, 45000);
 });

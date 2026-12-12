@@ -179,7 +179,11 @@ async function fetchGraphQLContributions() {
 
 async function fetchPublicCalendarFallback() {
   const res = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
-    headers: { "User-Agent": `${USERNAME}-live-contribution-tracker` },
+    headers: {
+      "User-Agent": `${USERNAME}-live-contribution-tracker`,
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    },
   });
   if (!res.ok) {
     throw new Error(`Could not fetch public contributions calendar: HTTP ${res.status}`);
@@ -247,8 +251,12 @@ async function fetchPublicReposFallback() {
     }
   }
 
-  const res = await fetch(`https://github.com/${USERNAME}?tab=repositories`, {
-    headers: { "User-Agent": `${USERNAME}-live-contribution-tracker` },
+  const res = await fetch(`https://github.com/${USERNAME}?tab=repositories&sort=pushed`, {
+    headers: {
+      "User-Agent": `${USERNAME}-live-contribution-tracker`,
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    },
   });
   if (!res.ok) {
     throw new Error(`Could not fetch public repositories: HTTP ${res.status}`);
@@ -291,7 +299,11 @@ async function fetchPublicReposFallback() {
 
 async function fetchRepoCommitsAtom(repo) {
   const res = await fetch(`https://github.com/${USERNAME}/${repo.name}/commits.atom`, {
-    headers: { "User-Agent": `${USERNAME}-live-contribution-tracker` },
+    headers: {
+      "User-Agent": `${USERNAME}-live-contribution-tracker`,
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    },
   });
   if (!res.ok) return [];
   const xml = await res.text();
@@ -769,7 +781,7 @@ ${commitRows}
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 10 minutes via GitHub Actions • Last sync: <b>${formatIST(new Date())}</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>${formatIST(new Date())}</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->`;
 }
@@ -783,31 +795,74 @@ async function main() {
   let publicRepos = 0;
   let totalStars = 0;
 
-  const gqlUser = await fetchGraphQLContributions().catch(() => null);
+  const hasFullPat = Boolean(process.env.GH_PAT);
+  const [gqlUser, publicCal, publicRepoSummary] = await Promise.all([
+    fetchGraphQLContributions().catch(() => null),
+    hasFullPat ? Promise.resolve(null) : fetchPublicCalendarFallback().catch(() => null),
+    hasFullPat ? Promise.resolve(null) : fetchPublicReposFallback().catch(() => null),
+  ]);
+
   if (gqlUser) {
     const cal = gqlUser.contributionsCollection.contributionCalendar;
-    totalContributions = cal.totalContributions;
-    days = cal.weeks.flatMap((w) =>
+    const gqlDays = cal.weeks.flatMap((w) =>
       w.contributionDays.map((d) => ({
         date: d.date,
         count: d.contributionCount,
         weekday: d.weekday,
       }))
     );
-    repos = gqlUser.repositories.nodes.map((r) => ({
+    const gqlToday = gqlDays[gqlDays.length - 1]?.count || 0;
+    const pubToday = publicCal?.days?.[publicCal.days.length - 1]?.count || 0;
+
+    if (
+      publicCal &&
+      (publicCal.totalContributions > cal.totalContributions ||
+        (publicCal.totalContributions === cal.totalContributions && pubToday > gqlToday))
+    ) {
+      days = publicCal.days;
+      totalContributions = publicCal.totalContributions;
+    } else {
+      days = gqlDays;
+      totalContributions = cal.totalContributions;
+    }
+
+    const gqlRepos = gqlUser.repositories.nodes.map((r) => ({
       name: r.name,
       url: r.url,
       stars: r.stargazerCount,
       pushedAt: r.pushedAt,
       isPrivate: r.isPrivate,
     }));
-    publicRepos = repos.filter((r) => !r.isPrivate).length;
-    totalStars = repos.reduce((s, r) => s + (r.stars || 0), 0);
+
+    if (publicRepoSummary?.repos?.length) {
+      const merged = new Map();
+      for (const r of gqlRepos) merged.set(r.name, r);
+      for (const r of publicRepoSummary.repos) {
+        if (!merged.has(r.name)) {
+          merged.set(r.name, r);
+        }
+      }
+      repos = Array.from(merged.values()).sort((a, b) => {
+        const ta = a.pushedAt ? new Date(a.pushedAt).getTime() : 0;
+        const tb = b.pushedAt ? new Date(b.pushedAt).getTime() : 0;
+        return tb - ta;
+      });
+      publicRepos = Math.max(
+        repos.filter((r) => !r.isPrivate).length,
+        publicRepoSummary.publicRepos || 0
+      );
+      totalStars = Math.max(
+        repos.reduce((s, r) => s + (r.stars || 0), 0),
+        publicRepoSummary.totalStars || 0
+      );
+    } else {
+      repos = gqlRepos;
+      publicRepos = repos.filter((r) => !r.isPrivate).length;
+      totalStars = repos.reduce((s, r) => s + (r.stars || 0), 0);
+    }
   } else {
-    const [calendar, repoSummary] = await Promise.all([
-      fetchPublicCalendarFallback(),
-      fetchPublicReposFallback(),
-    ]);
+    const calendar = publicCal || (await fetchPublicCalendarFallback());
+    const repoSummary = publicRepoSummary || (await fetchPublicReposFallback());
     days = calendar.days;
     totalContributions = calendar.totalContributions;
     publicRepos = repoSummary.publicRepos;
