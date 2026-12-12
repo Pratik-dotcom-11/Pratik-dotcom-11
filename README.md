@@ -134,35 +134,6 @@
 </p>
 <!-- LIVE-TRACKER:END -->
 
-<h3 align="center">📊 Deep Analytics &amp; Coding Insights</h3>
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Pratik-dotcom-11&theme=tokyonight" width="100%" alt="GitHub Profile Contribution Summary" />
-</p>
-
-<p align="center">
-  <img height="185" src="https://github-readme-stats-fast.vercel.app/api?username=Pratik-dotcom-11&show_icons=true&count_private=true&bg_color=45,0F172A,1E1B4B,311042&title_color=38BDF8&text_color=E2E8F0&icon_color=EC4899&border_color=8B5CF6&hide_border=false" alt="GitHub Stats" />
-  &nbsp;
-  <img height="185" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Pratik-dotcom-11&layout=compact&langs_count=6&bg_color=45,0F172A,1E1B4B,311042&title_color=A855F7&text_color=E2E8F0&border_color=38BDF8&hide_border=false" alt="Top Languages" />
-</p>
-
-<p align="center">
-  <img height="185" src="https://streak-stats.demolab.com/?user=Pratik-dotcom-11&hide_border=false&background=0F172A&border=8B5CF6&stroke=334155&ring=EC4899&fire=FF9B50&currStreakLabel=F472B6&sideLabels=94A3B8&currStreakNum=38BDF8&sideNums=A855F7&dates=94A3B8" alt="GitHub Contribution Streak" />
-  &nbsp;
-  <img height="185" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Pratik-dotcom-11&theme=tokyonight&utcOffset=5.5" alt="Productive Coding Hours (IST)" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Pratik-dotcom-11&bg_color=0F172A&color=38BDF8&line=EC4899&point=FF9B50&area=true&area_color=8B5CF6&hide_border=true&radius=8&custom_title=30-Day%20Contribution%20Activity" width="100%" alt="30-Day Contribution Activity Graph" />
-</p>
-
-<p align="center">
-  <img src="https://trophy.ryglcloud.net/?username=Pratik-dotcom-11&theme=radical&no-frame=true&no-bg=true&row=1&column=4&margin-w=15&title=Commits,Stars,Followers,Repositories" alt="GitHub Trophies" />
-</p>
-
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated Rainbow Divider" />
-</p>
 
 ## 🏆 Achievements & Experience
 
