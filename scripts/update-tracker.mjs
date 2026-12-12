@@ -1,0 +1,935 @@
+#!/usr/bin/env node
+/**
+ * Live GitHub Contribution Tracker Generator
+ * Fetches real-time GitHub contributions, streaks, velocity, repos, and recent commits,
+ * then renders custom animated neon SVG dashboards and updates README.md automatically.
+ *
+ * Zero external dependencies — runs natively on Node.js 20+.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+
+const USERNAME = process.env.GITHUB_USERNAME || "Pratik-dotcom-11";
+const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN || "";
+const DAILY_GOAL = Number(process.env.DAILY_COMMIT_GOAL || 5);
+const ROOT_DIR = process.cwd();
+const ASSETS_DIR = path.join(ROOT_DIR, "assets");
+const README_PATH = path.join(ROOT_DIR, "README.md");
+
+const API_HEADERS = {
+  "User-Agent": `${USERNAME}-live-contribution-tracker`,
+  Accept: "application/vnd.github+json",
+  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function escapeXml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function escapeMd(str = "") {
+  return String(str)
+    .replace(/\|/g, "\\|")
+    .replace(/\[/g, "\\[")
+    .replace(/\]/g, "\\]")
+    .replace(/\r?\n/g, " ")
+    .trim();
+}
+
+function truncate(str, max) {
+  const clean = String(str || "").trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+}
+
+function formatShortDate(isoDate) {
+  if (!isoDate) return "";
+  const [, m, d] = isoDate.split("-").map(Number);
+  return `${MONTHS[(m || 1) - 1]} ${d}`;
+}
+
+function formatIST(dateObj = new Date()) {
+  const ist = new Date(dateObj.getTime() + 5.5 * 60 * 60 * 1000);
+  const mon = MONTHS[ist.getUTCMonth()];
+  const day = ist.getUTCDate();
+  const yr = ist.getUTCFullYear();
+  const hh = String(ist.getUTCHours()).padStart(2, "0");
+  const mm = String(ist.getUTCMinutes()).padStart(2, "0");
+  return `${mon} ${day}, ${yr} • ${hh}:${mm} IST`;
+}
+
+function formatCommitTimeIST(isoTimestamp) {
+  const d = new Date(isoTimestamp);
+  if (Number.isNaN(d.getTime())) return "Recent";
+  const ist = new Date(d.getTime() + 5.5 * 60 * 60 * 1000);
+  const mon = MONTHS[ist.getUTCMonth()];
+  const day = ist.getUTCDate();
+  const hh = String(ist.getUTCHours()).padStart(2, "0");
+  const mm = String(ist.getUTCMinutes()).padStart(2, "0");
+  return `${mon} ${day}, ${hh}:${mm} IST`;
+}
+
+function levelFromCount(count, maxCount) {
+  if (count <= 0) return 0;
+  const scale = Math.max(maxCount, 12);
+  const ratio = count / scale;
+  if (ratio <= 0.2) return 1;
+  if (ratio <= 0.45) return 2;
+  if (ratio <= 0.75) return 3;
+  return 4;
+}
+
+function getRankTier(total) {
+  const tiers = [
+    { level: 1, name: "CODE SPARK", min: 0, next: 50, color: "#38BDF8" },
+    { level: 2, name: "ACTIVE BUILDER", min: 50, next: 150, color: "#818CF8" },
+    { level: 3, name: "CODE SHIPPER", min: 150, next: 300, color: "#A855F7" },
+    { level: 4, name: "HYPER COMMITTER", min: 300, next: 600, color: "#EC4899" },
+    { level: 5, name: "COMMIT ARCHITECT", min: 600, next: 1000, color: "#F59E0B" },
+    { level: 6, name: "OPEN SOURCE LEGEND", min: 1000, next: 2000, color: "#10B981" },
+  ];
+  let current = tiers[0];
+  for (const tier of tiers) {
+    if (total >= tier.min) current = tier;
+  }
+  const span = Math.max(1, current.next - current.min);
+  const progress = Math.min(1, Math.max(0.05, (total - current.min) / span));
+  return { ...current, progress };
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { headers: API_HEADERS });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} for ${url}`);
+  }
+  return res.json();
+}
+
+async function fetchGraphQLContributions() {
+  if (!TOKEN) return null;
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        name
+        followers { totalCount }
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: { field: PUSHED_AT, direction: DESC }) {
+          totalCount
+          nodes {
+            name
+            url
+            stargazerCount
+            pushedAt
+            primaryLanguage { name }
+            isPrivate
+          }
+        }
+        contributionsCollection {
+          totalCommitContributions
+          totalPullRequestContributions
+          totalIssueContributions
+          totalPullRequestReviewContributions
+          restrictedContributionsCount
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+                weekday
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      ...API_HEADERS,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query, variables: { login: USERNAME } }),
+  });
+
+  if (!res.ok) return null;
+  const json = await res.json();
+  if (json.errors || !json.data?.user) return null;
+  return json.data.user;
+}
+
+async function fetchPublicCalendarFallback() {
+  const res = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
+    headers: { "User-Agent": `${USERNAME}-live-contribution-tracker` },
+  });
+  if (!res.ok) {
+    throw new Error(`Could not fetch public contributions calendar: HTTP ${res.status}`);
+  }
+  const html = await res.text();
+
+  // Map tooltip id -> numeric count
+  const tooltipCounts = new Map();
+  const tipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+  let match;
+  while ((match = tipRegex.exec(html)) !== null) {
+    const forId = match[1];
+    const text = match[2].trim();
+    const numMatch = text.match(/^(\d+)\s+contribution/i);
+    tooltipCounts.set(forId, numMatch ? Number(numMatch[1]) : 0);
+  }
+
+  // Parse each contribution day cell
+  const days = [];
+  const tdRegex = /<td[^>]*>/g;
+  while ((match = tdRegex.exec(html)) !== null) {
+    const tag = match[0];
+    const dateM = tag.match(/data-date="(\d{4}-\d{2}-\d{2})"/);
+    if (!dateM) continue;
+    const idM = tag.match(/id="([^"]+)"/);
+    const levelM = tag.match(/data-level="(\d)"/);
+    const date = dateM[1];
+    const id = idM ? idM[1] : "";
+    const level = levelM ? Number(levelM[1]) : 0;
+    const count = tooltipCounts.has(id) ? tooltipCounts.get(id) : level;
+    const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+    days.push({ date, count, level, weekday });
+  }
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
+  const totalContributions = days.reduce((sum, d) => sum + d.count, 0);
+
+  return { days, totalContributions };
+}
+
+async function fetchRecentCommits(repos) {
+  const activeRepos = repos.slice(0, 6);
+  const commitResults = [];
+
+  for (const repo of activeRepos) {
+    if (repo.isPrivate) continue;
+    try {
+      const commits = await fetchJson(
+        `https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=6`
+      );
+      if (!Array.isArray(commits)) continue;
+      for (const item of commits) {
+        const msg = (item.commit?.message || "").split("\n")[0].trim();
+        const authorName = item.commit?.author?.name || "";
+        // Exclude automated workflow commits so only real coding activity shows up
+        if (
+          msg.includes("[skip ci]") ||
+          msg.toLowerCase().includes("auto-update live contribution") ||
+          authorName.includes("github-actions")
+        ) {
+          continue;
+        }
+        commitResults.push({
+          repo: repo.name,
+          repoUrl: repo.url || repo.html_url || `https://github.com/${USERNAME}/${repo.name}`,
+          sha: (item.sha || "").slice(0, 7),
+          url: item.html_url || `https://github.com/${USERNAME}/${repo.name}/commit/${item.sha}`,
+          message: msg || "Updated repository",
+          date: item.commit?.author?.date || item.commit?.committer?.date || "",
+        });
+      }
+    } catch {
+      // Skip repos with rate limits or empty history gracefully
+    }
+  }
+
+  commitResults.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  // Diversify feed: keep at most 2 recent commits per repository so active projects shine
+  const repoCounts = new Map();
+  const diversified = [];
+  for (const c of commitResults) {
+    const count = repoCounts.get(c.repo) || 0;
+    if (count < 2) {
+      diversified.push(c);
+      repoCounts.set(c.repo, count + 1);
+    }
+    if (diversified.length >= 6) break;
+  }
+  return diversified;
+}
+
+function computeStats(days, totalContributions) {
+  const maxDayCount = days.reduce((m, d) => Math.max(m, d.count), 0);
+  const normalizedDays = days.map((d) => ({
+    ...d,
+    level: typeof d.level === "number" ? d.level : levelFromCount(d.count, maxDayCount),
+  }));
+
+  const latestDay = normalizedDays[normalizedDays.length - 1] || { date: "", count: 0 };
+  const todayCount = latestDay.count;
+
+  const last7 = normalizedDays.slice(-7);
+  const prev7 = normalizedDays.slice(-14, -7);
+  const last14 = normalizedDays.slice(-14);
+  const last30 = normalizedDays.slice(-30);
+
+  const last7Total = last7.reduce((s, d) => s + d.count, 0);
+  const prev7Total = prev7.reduce((s, d) => s + d.count, 0);
+  const last30Total = last30.reduce((s, d) => s + d.count, 0);
+  const activeDays30 = last30.filter((d) => d.count > 0).length;
+  const activeDaysYear = normalizedDays.filter((d) => d.count > 0).length;
+
+  let weeklyTrendLabel = "Steady Pace";
+  let weeklyTrendColor = "#38BDF8";
+  if (prev7Total === 0 && last7Total > 0) {
+    weeklyTrendLabel = `+${last7Total} new this week`;
+    weeklyTrendColor = "#10B981";
+  } else if (prev7Total > 0) {
+    const pct = Math.round(((last7Total - prev7Total) / prev7Total) * 100);
+    if (pct > 0) {
+      weeklyTrendLabel = `▲ +${pct}% vs last week`;
+      weeklyTrendColor = "#10B981";
+    } else if (pct < 0) {
+      weeklyTrendLabel = `▼ ${pct}% vs last week`;
+      weeklyTrendColor = "#F59E0B";
+    } else {
+      weeklyTrendLabel = `● Even with last week`;
+      weeklyTrendColor = "#38BDF8";
+    }
+  }
+
+  // Compute Longest Streak
+  let longestStreak = 0;
+  let longestStart = "";
+  let longestEnd = "";
+  let run = 0;
+  let runStart = "";
+  for (const d of normalizedDays) {
+    if (d.count > 0) {
+      if (run === 0) runStart = d.date;
+      run++;
+      if (run >= longestStreak) {
+        longestStreak = run;
+        longestStart = runStart;
+        longestEnd = d.date;
+      }
+    } else {
+      run = 0;
+    }
+  }
+
+  // Compute Current Streak (allow today = 0 if yesterday had commits)
+  let currentStreak = 0;
+  let currentStart = "";
+  let currentEnd = "";
+  let idx = normalizedDays.length - 1;
+  if (idx >= 0 && normalizedDays[idx].count === 0) {
+    idx--;
+  }
+  if (idx >= 0 && normalizedDays[idx].count > 0) {
+    currentEnd = normalizedDays[idx].date;
+    while (idx >= 0 && normalizedDays[idx].count > 0) {
+      currentStart = normalizedDays[idx].date;
+      currentStreak++;
+      idx--;
+    }
+  }
+
+  // Peak Day
+  let peakDay = { date: "", count: 0 };
+  for (const d of normalizedDays) {
+    if (d.count >= peakDay.count) {
+      peakDay = { date: d.date, count: d.count };
+    }
+  }
+
+  // Weekday distribution
+  const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+  for (const d of normalizedDays) {
+    weekdayTotals[d.weekday] += d.count;
+  }
+  const maxWeekdayTotal = Math.max(...weekdayTotals, 1);
+  const topWeekdayIdx = weekdayTotals.indexOf(Math.max(...weekdayTotals));
+
+  return {
+    days: normalizedDays,
+    totalContributions,
+    todayCount,
+    todayDate: latestDay.date,
+    last7Total,
+    prev7Total,
+    weeklyTrendLabel,
+    weeklyTrendColor,
+    last30Total,
+    dailyAvg30: (last30Total / Math.max(1, last30.length)).toFixed(1),
+    activeDays30,
+    activeDaysYear,
+    currentStreak,
+    currentStreakRange: currentStart ? `${formatShortDate(currentStart)} – ${formatShortDate(currentEnd)}` : "Start today",
+    longestStreak,
+    longestStreakRange: longestStart ? `${formatShortDate(longestStart)} – ${formatShortDate(longestEnd)}` : "—",
+    peakDay,
+    last14,
+    weekdayTotals,
+    maxWeekdayTotal,
+    topWeekday: WEEKDAYS[topWeekdayIdx],
+    rank: getRankTier(totalContributions),
+  };
+}
+
+function buildLiveTrackerSvg(stats, meta) {
+  const W = 900;
+  const H = 408;
+  const syncStamp = formatIST(new Date());
+  const goalPct = Math.min(1, stats.todayCount / Math.max(1, DAILY_GOAL));
+  const goalBarW = Math.max(8, Math.round(166 * goalPct));
+  const xpBarW = Math.max(12, Math.round(196 * stats.rank.progress));
+
+  // Streak ring math (circumference for r=22 is ~138.23)
+  const streakCircumference = 2 * Math.PI * 22;
+  const streakRatio = Math.min(1, Math.max(0.08, stats.currentStreak / Math.max(30, stats.longestStreak || 30)));
+  const streakDashOffset = (streakCircumference * (1 - streakRatio)).toFixed(2);
+
+  // 14-day bar chart
+  const chartX = 36;
+  const chartY = 232;
+  const chartW = 532;
+  const chartH = 114;
+  const max14 = Math.max(...stats.last14.map((d) => d.count), 5);
+  const slotW = chartW / Math.max(1, stats.last14.length);
+  const barW = Math.floor(slotW * 0.56);
+
+  const barElements = stats.last14
+    .map((d, i) => {
+      const h = d.count === 0 ? 4 : Math.max(10, Math.round((d.count / max14) * (chartH - 18)));
+      const x = Math.round(chartX + i * slotW + (slotW - barW) / 2);
+      const y = chartY + chartH - h;
+      const fill = d.count === 0 ? "#1E293B" : "url(#barGrad)";
+      const delay = (i * 0.055).toFixed(2);
+      const dayNum = d.date.split("-")[2];
+      const countLabel =
+        d.count > 0
+          ? `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.9">${d.count}</text>`
+          : "";
+      const glowAttr = d.count === max14 && d.count > 0 ? ' filter="url(#neonGlow)"' : "";
+      return `
+        <g class="bar-group" style="animation-delay:${delay}s">
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}"${glowAttr} />
+          ${countLabel}
+          <text x="${x + barW / 2}" y="${chartY + chartH + 16}" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">${dayNum}</text>
+        </g>
+      `;
+    })
+    .join("");
+
+  // Weekday horizontal bars
+  const wdX = 610;
+  const wdY = 236;
+  const wdMaxW = 196;
+  const weekdayElements = WEEKDAYS.map((label, i) => {
+    const val = stats.weekdayTotals[i];
+    const barLen = val === 0 ? 4 : Math.max(8, Math.round((val / stats.maxWeekdayTotal) * wdMaxW));
+    const y = wdY + i * 18;
+    const isPeak = label === stats.topWeekday && val > 0;
+    const fill = isPeak ? "url(#peakGrad)" : "url(#wdGrad)";
+    const textFill = isPeak ? "#F472B6" : "#94A3B8";
+    return `
+      <g>
+        <text x="${wdX}" y="${y + 10}" fill="${textFill}" font-size="10.5" font-weight="${isPeak ? "700" : "500"}">${label}</text>
+        <rect x="${wdX + 34}" y="${y + 2}" width="${wdMaxW}" height="8" rx="4" fill="#131B2E" />
+        <rect x="${wdX + 34}" y="${y + 2}" width="${barLen}" height="8" rx="4" fill="${fill}" />
+        <text x="${wdX + 34 + wdMaxW + 8}" y="${y + 10}" fill="#CBD5E1" font-size="10" font-weight="600">${val}</text>
+      </g>
+    `;
+  }).join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#111229" />
+      <stop offset="100%" stop-color="#1B1030" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="wdGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#FF9B50" />
+    </linearGradient>
+    <linearGradient id="xpGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif; }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.28); }
+      }
+      @keyframes riseIn {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-220px); }
+        100% { transform: translateX(920px); }
+      }
+      .live-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseDot 1.8s ease-in-out infinite;
+      }
+      .bar-group {
+        opacity: 0;
+        animation: riseIn 0.55s ease-out forwards;
+      }
+      .scan-line {
+        animation: shimmer 4.5s linear infinite;
+      }
+    </style>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="16" />
+    </clipPath>
+  </defs>
+
+  <!-- Main Card Frame -->
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="16" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
+
+  <!-- Animated Top Shimmer Bar -->
+  <g clip-path="url(#cardClip)">
+    <rect class="scan-line" x="0" y="0" width="220" height="3" fill="url(#borderGrad)" opacity="0.95" />
+  </g>
+
+  <!-- Header Left: Live Status & Title -->
+  <circle cx="34" cy="34" r="5" fill="#10B981" class="live-dot" filter="url(#neonGlow)" />
+  <text x="48" y="38" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1.4">LIVE CONTRIBUTION TRACKER</text>
+  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">${escapeXml(USERNAME)} <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced ${escapeXml(syncStamp)}</tspan></text>
+
+  <!-- Header Right: Dynamic Developer Tier + Animated XP Bar -->
+  <rect x="652" y="20" width="224" height="52" rx="10" fill="#0F172A" stroke="#312E81" stroke-width="1" />
+  <text x="666" y="39" fill="${stats.rank.color}" font-size="11" font-weight="700" letter-spacing="1">LVL ${stats.rank.level} • ${escapeXml(stats.rank.name)}</text>
+  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">${stats.totalContributions}/${stats.rank.next}</text>
+  <rect x="666" y="50" width="196" height="8" rx="4" fill="#1E293B" />
+  <rect x="666" y="50" width="${xpBarW}" height="8" rx="4" fill="url(#xpGrad)" />
+
+  <!-- KPI Row (4 Glassmorphic Cards) -->
+  <!-- KPI 1: Total Contributions -->
+  <rect x="24" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#1E3A5F" stroke-width="1" />
+  <text x="40" y="111" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
+  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">${stats.totalContributions}</text>
+  <text x="40" y="175" fill="#94A3B8" font-size="11">${meta.publicRepos} Public Repos • ${meta.totalStars} ★ Stars</text>
+
+  <!-- KPI 2: Current Streak + Ring -->
+  <rect x="240" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#4C1D95" stroke-width="1" />
+  <text x="256" y="111" fill="#F472B6" font-size="10.5" font-weight="700" letter-spacing="1">ACTIVE STREAK</text>
+  <circle cx="288" cy="146" r="22" stroke="#1E293B" stroke-width="5" fill="none" />
+  <circle cx="288" cy="146" r="22" stroke="#EC4899" stroke-width="5" fill="none" stroke-linecap="round"
+    stroke-dasharray="${streakCircumference.toFixed(2)}" stroke-dashoffset="${streakDashOffset}"
+    transform="rotate(-90 288 146)" filter="url(#neonGlow)" />
+  <text x="288" y="152" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="800">${stats.currentStreak}</text>
+  <text x="322" y="142" fill="#F8FAFC" font-size="14" font-weight="700">${stats.currentStreak} Days</text>
+  <text x="322" y="160" fill="#A855F7" font-size="11" font-weight="600">Best: ${stats.longestStreak} days</text>
+  <text x="322" y="176" fill="#64748B" font-size="10">${escapeXml(stats.currentStreakRange)}</text>
+
+  <!-- KPI 3: 7-Day Momentum -->
+  <rect x="456" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#312E81" stroke-width="1" />
+  <text x="472" y="111" fill="#A855F7" font-size="10.5" font-weight="700" letter-spacing="1">LAST 7 DAYS</text>
+  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">${stats.last7Total} <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
+  <text x="472" y="174" fill="${stats.weeklyTrendColor}" font-size="11" font-weight="600">${escapeXml(stats.weeklyTrendLabel)}</text>
+
+  <!-- KPI 4: Today's Pushes & Daily Goal -->
+  <rect x="672" y="88" width="204" height="104" rx="12" fill="#0D1426" stroke="#065F46" stroke-width="1" />
+  <text x="688" y="111" fill="#10B981" font-size="10.5" font-weight="700" letter-spacing="1">TODAY'S PROGRESS</text>
+  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">${stats.todayCount} <tspan fill="#64748B" font-size="12" font-weight="500">/ ${DAILY_GOAL} goal</tspan></text>
+  <rect x="688" y="157" width="166" height="7" rx="3.5" fill="#1E293B" />
+  <rect x="688" y="157" width="${goalBarW}" height="7" rx="3.5" fill="url(#goalGrad)" />
+  <text x="688" y="180" fill="#94A3B8" font-size="10.5">Peak Day: <tspan fill="#FF9B50" font-weight="700">${stats.peakDay.count}</tspan> (${escapeXml(formatShortDate(stats.peakDay.date))})</text>
+
+  <!-- Bottom Left: 14-Day Commit Pulse Chart -->
+  <rect x="24" y="206" width="560" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <text x="40" y="226" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="0.8">14-DAY COMMIT PULSE</text>
+  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day Total: <tspan fill="#E2E8F0" font-weight="700">${stats.last30Total}</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">${stats.dailyAvg30}/day</tspan></text>
+  <line x1="36" y1="346" x2="570" y2="346" stroke="#1E293B" stroke-width="1" />
+  ${barElements}
+
+  <!-- Bottom Right: Weekday Rhythm -->
+  <rect x="596" y="206" width="280" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <text x="610" y="226" fill="#F472B6" font-size="11.5" font-weight="700" letter-spacing="0.8">WEEKDAY RHYTHM</text>
+  <text x="862" y="226" text-anchor="end" fill="#94A3B8" font-size="10.5">Peak: <tspan fill="#FF9B50" font-weight="700">${escapeXml(stats.topWeekday)}</tspan></text>
+  ${weekdayElements}
+</svg>`;
+}
+
+function buildHeatmapSvg(stats) {
+  const W = 900;
+  const H = 205;
+  const cellSize = 12;
+  const gap = 3.5;
+  const step = cellSize + gap;
+  const startX = 48;
+  const startY = 66;
+
+  // Group days into columns (weeks starting on Sunday)
+  const weeks = [];
+  let currentWeek = new Array(7).fill(null);
+  for (const d of stats.days) {
+    if (d.weekday === 0 && currentWeek.some((x) => x !== null)) {
+      weeks.push(currentWeek);
+      currentWeek = new Array(7).fill(null);
+    }
+    currentWeek[d.weekday] = d;
+  }
+  if (currentWeek.some((x) => x !== null)) {
+    weeks.push(currentWeek);
+  }
+  // Keep latest 53 weeks max so it fits cleanly inside 900px
+  const displayWeeks = weeks.slice(-53);
+
+  const colors = ["#161D31", "#3B1D6E", "#7C3AED", "#EC4899", "#38BDF8"];
+
+  let monthLabels = "";
+  let lastMonth = -1;
+  const cells = [];
+
+  displayWeeks.forEach((week, wi) => {
+    const x = +(startX + wi * step).toFixed(1);
+    const firstValid = week.find((d) => d !== null);
+    if (firstValid) {
+      const m = Number(firstValid.date.split("-")[1]) - 1;
+      if (m !== lastMonth && wi > 0) {
+        monthLabels += `<text x="${x}" y="${startY - 10}" fill="#94A3B8" font-size="10" font-weight="600">${MONTHS[m]}</text>`;
+        lastMonth = m;
+      } else if (wi === 0) {
+        lastMonth = m;
+      }
+    }
+
+    week.forEach((d, di) => {
+      if (!d) return;
+      const y = +(startY + di * step).toFixed(1);
+      const lvl = Math.min(4, Math.max(0, d.level));
+      const fill = colors[lvl];
+      const pulseClass = lvl === 4 ? ' class="hot-cell"' : "";
+      cells.push(
+        `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${fill}"${pulseClass}><title>${d.date}: ${d.count} contribution${d.count === 1 ? "" : "s"}</title></rect>`
+      );
+    });
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="hmBg" x1="0" y1="0" x2="900" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="100%" stop-color="#13112B" />
+    </linearGradient>
+    <linearGradient id="hmBorder" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif; }
+      @keyframes cellPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.65; }
+      }
+      .hot-cell {
+        animation: cellPulse 2.4s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="url(#hmBg)" stroke="url(#hmBorder)" stroke-width="1.25" />
+
+  <text x="24" y="31" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.2">LIVE 52-WEEK CONTRIBUTION MATRIX</text>
+  <text x="292" y="31" fill="#94A3B8" font-size="11.5">• <tspan fill="#E2E8F0" font-weight="700">${stats.activeDaysYear}</tspan> active days • <tspan fill="#EC4899" font-weight="700">${stats.activeDays30}/30</tspan> days this month</text>
+
+  <!-- Legend -->
+  <text x="726" y="30" fill="#64748B" font-size="10.5">Less</text>
+  <rect x="756" y="21" width="11" height="11" rx="2.5" fill="${colors[0]}" />
+  <rect x="771" y="21" width="11" height="11" rx="2.5" fill="${colors[1]}" />
+  <rect x="786" y="21" width="11" height="11" rx="2.5" fill="${colors[2]}" />
+  <rect x="801" y="21" width="11" height="11" rx="2.5" fill="${colors[3]}" />
+  <rect x="816" y="21" width="11" height="11" rx="2.5" fill="${colors[4]}" />
+  <text x="833" y="30" fill="#64748B" font-size="10.5">More</text>
+
+  <!-- Weekday labels -->
+  <text x="20" y="${startY + step * 1 + 9}" fill="#64748B" font-size="9.5">Mon</text>
+  <text x="20" y="${startY + step * 3 + 9}" fill="#64748B" font-size="9.5">Wed</text>
+  <text x="20" y="${startY + step * 5 + 9}" fill="#64748B" font-size="9.5">Fri</text>
+
+  ${monthLabels}
+  ${cells.join("\n  ")}
+
+  <text x="24" y="191" fill="#64748B" font-size="10">Auto-updates on every GitHub push &amp; every 30 minutes via GitHub Actions</text>
+  <text x="876" y="191" text-anchor="end" fill="#8B5CF6" font-size="10" font-weight="600">${stats.totalContributions} total contributions</text>
+</svg>`;
+}
+
+function buildInitialSnakeSvg(stats) {
+  // Clean animated neon snake cruising across the user's real contribution grid as an initial asset
+  // (GitHub Actions also runs Platane/snk to regenerate this SVG on every workflow run.)
+  const W = 900;
+  const H = 165;
+  const cellSize = 12;
+  const gap = 3.5;
+  const step = cellSize + gap;
+  const startX = 38;
+  const startY = 34;
+
+  const weeks = [];
+  let currentWeek = new Array(7).fill(null);
+  for (const d of stats.days) {
+    if (d.weekday === 0 && currentWeek.some((x) => x !== null)) {
+      weeks.push(currentWeek);
+      currentWeek = new Array(7).fill(null);
+    }
+    currentWeek[d.weekday] = d;
+  }
+  if (currentWeek.some((x) => x !== null)) weeks.push(currentWeek);
+  const displayWeeks = weeks.slice(-53);
+  const colors = ["#161D31", "#3B1D6E", "#7C3AED", "#EC4899", "#38BDF8"];
+
+  const gridCells = [];
+  displayWeeks.forEach((week, wi) => {
+    const x = +(startX + wi * step).toFixed(1);
+    week.forEach((d, di) => {
+      if (!d) return;
+      const y = +(startY + di * step).toFixed(1);
+      gridCells.push(`<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${colors[Math.min(4, d.level)]}" opacity="0.88" />`);
+    });
+  });
+
+  // Serpentine SVG path covering the grid rows
+  const left = startX + 6;
+  const right = startX + (displayWeeks.length - 1) * step + 6;
+  const r0 = startY + 6;
+  const r2 = startY + step * 2 + 6;
+  const r4 = startY + step * 4 + 6;
+  const r6 = startY + step * 6 + 6;
+  const pathD = `M ${left} ${r0} L ${right} ${r0} L ${right} ${r2} L ${left} ${r2} L ${left} ${r4} L ${right} ${r4} L ${right} ${r6} L ${left} ${r6}`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="snkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <filter id="snkGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="#090D16" stroke="#312E81" stroke-width="1.2" />
+  <text x="38" y="21" fill="#A855F7" font-family="Segoe UI, Ubuntu, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">CONTRIBUTION SNAKE • LIVE ANIMATION</text>
+  ${gridCells.join("\n  ")}
+  <path d="${pathD}" stroke="url(#snkGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="110 3500" filter="url(#snkGlow)">
+    <animate attributeName="stroke-dashoffset" from="110" to="-3400" dur="14s" repeatCount="indefinite" />
+  </path>
+  <circle r="6" fill="#FFFFFF" filter="url(#snkGlow)">
+    <animateMotion dur="14s" repeatCount="indefinite" path="${pathD}" />
+  </circle>
+</svg>`;
+}
+
+function buildReadmeLiveSection(stats, recentCommits, meta) {
+  const commitRows =
+    recentCommits.length > 0
+      ? recentCommits
+          .map(
+            (c) =>
+              `| [**${escapeMd(c.repo)}**](${c.repoUrl}) | ${escapeMd(truncate(c.message, 62))} | [\`${c.sha}\`](${c.url}) | ${formatCommitTimeIST(c.date)} |`
+          )
+          .join("\n")
+      : `| [**${USERNAME}**](https://github.com/${USERNAME}) | Building new projects & pushing commits | — | Live |`;
+
+  const streakBadge = `https://img.shields.io/badge/LIVE_STREAK-${stats.currentStreak}_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white`;
+  const totalBadge = `https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-${stats.totalContributions}-8B5CF6?style=for-the-badge&logo=git&logoColor=white`;
+  const weekBadge = `https://img.shields.io/badge/LAST_7_DAYS-${stats.last7Total}_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white`;
+  const todayBadge = `https://img.shields.io/badge/TODAY-${stats.todayCount}_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white`;
+  const starsBadge = `https://img.shields.io/badge/STARS_EARNED-${meta.totalStars}-F59E0B?style=for-the-badge&logo=starship&logoColor=white`;
+
+  return `<!-- LIVE-TRACKER:START -->
+<p align="center">
+  <img src="${totalBadge}" alt="Total Contributions" />
+  <img src="${streakBadge}" alt="Live Streak" />
+  <img src="${weekBadge}" alt="Last 7 Days Commits" />
+  <img src="${todayBadge}" alt="Today Pushes" />
+  <img src="${starsBadge}" alt="Stars Earned" />
+</p>
+
+<p align="center">
+  <img src="./assets/live-tracker.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+</p>
+
+<p align="center">
+  <img src="./assets/live-heatmap.svg" width="100%" alt="Live 52-Week Contribution Matrix" />
+</p>
+
+<p align="center">
+  <img src="./assets/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub Contribution Snake" />
+</p>
+
+<h3 align="center">⚡ Live Recent Commits & Pushes</h3>
+
+<div align="center">
+
+| Repository | Latest Commit | SHA | Timestamp (IST) |
+| :--- | :--- | :---: | :---: |
+${commitRows}
+
+</div>
+
+<p align="center">
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 30 minutes via GitHub Actions • Last sync: <b>${formatIST(new Date())}</b></sub>
+</p>
+<!-- LIVE-TRACKER:END -->`;
+}
+
+async function main() {
+  fs.mkdirSync(ASSETS_DIR, { recursive: true });
+
+  let days = [];
+  let totalContributions = 0;
+  let repos = [];
+  let publicRepos = 0;
+  let totalStars = 0;
+
+  const gqlUser = await fetchGraphQLContributions().catch(() => null);
+  if (gqlUser) {
+    const cal = gqlUser.contributionsCollection.contributionCalendar;
+    totalContributions = cal.totalContributions;
+    days = cal.weeks.flatMap((w) =>
+      w.contributionDays.map((d) => ({
+        date: d.date,
+        count: d.contributionCount,
+        weekday: d.weekday,
+      }))
+    );
+    repos = gqlUser.repositories.nodes.map((r) => ({
+      name: r.name,
+      url: r.url,
+      stars: r.stargazerCount,
+      pushedAt: r.pushedAt,
+      isPrivate: r.isPrivate,
+    }));
+    publicRepos = repos.filter((r) => !r.isPrivate).length;
+    totalStars = repos.reduce((s, r) => s + (r.stars || 0), 0);
+  } else {
+    const [calendar, userProfile, publicRepoList] = await Promise.all([
+      fetchPublicCalendarFallback(),
+      fetchJson(`https://api.github.com/users/${USERNAME}`),
+      fetchJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`),
+    ]);
+    days = calendar.days;
+    totalContributions = calendar.totalContributions;
+    publicRepos = userProfile.public_repos || publicRepoList.length;
+    repos = (Array.isArray(publicRepoList) ? publicRepoList : [])
+      .filter((r) => !r.fork)
+      .map((r) => ({
+        name: r.name,
+        url: r.html_url,
+        stars: r.stargazers_count || 0,
+        pushedAt: r.pushed_at,
+        isPrivate: false,
+      }));
+    totalStars = repos.reduce((s, r) => s + r.stars, 0);
+  }
+
+  const recentCommits = await fetchRecentCommits(repos);
+  const stats = computeStats(days, totalContributions);
+  const meta = { publicRepos, totalStars };
+
+  const statePath = path.join(ASSETS_DIR, "tracker-state.json");
+  const trackerSvgPath = path.join(ASSETS_DIR, "live-tracker.svg");
+  const heatmapSvgPath = path.join(ASSETS_DIR, "live-heatmap.svg");
+  const snakePath = path.join(ASSETS_DIR, "github-contribution-grid-snake-dark.svg");
+
+  const nextState = {
+    totalContributions: stats.totalContributions,
+    todayCount: stats.todayCount,
+    todayDate: stats.todayDate,
+    currentStreak: stats.currentStreak,
+    longestStreak: stats.longestStreak,
+    last7Total: stats.last7Total,
+    last30Total: stats.last30Total,
+    publicRepos: meta.publicRepos,
+    totalStars: meta.totalStars,
+    latestCommitSha: recentCommits[0]?.sha || "",
+  };
+
+  const forceUpdate = process.env.FORCE_UPDATE === "true";
+  const assetsExist =
+    fs.existsSync(trackerSvgPath) && fs.existsSync(heatmapSvgPath) && fs.existsSync(snakePath);
+
+  if (!forceUpdate && assetsExist && fs.existsSync(statePath)) {
+    try {
+      const prevState = JSON.parse(fs.readFileSync(statePath, "utf8"));
+      if (JSON.stringify(prevState) === JSON.stringify(nextState)) {
+        console.log("No new GitHub contributions or commits detected — skipping update to keep git history clean.");
+        return;
+      }
+    } catch {
+      // Proceed to regenerate if state file is invalid
+    }
+  }
+
+  // Write live animated SVGs & state snapshot
+  fs.writeFileSync(trackerSvgPath, buildLiveTrackerSvg(stats, meta), "utf8");
+  fs.writeFileSync(heatmapSvgPath, buildHeatmapSvg(stats), "utf8");
+  if (!fs.existsSync(snakePath)) {
+    fs.writeFileSync(snakePath, buildInitialSnakeSvg(stats), "utf8");
+  }
+  fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + "\n", "utf8");
+
+  // Update README between markers if present
+  if (fs.existsSync(README_PATH)) {
+    const readme = fs.readFileSync(README_PATH, "utf8");
+    const markerRegex = /<!-- LIVE-TRACKER:START -->[\s\S]*?<!-- LIVE-TRACKER:END -->/;
+    const newSection = buildReadmeLiveSection(stats, recentCommits, meta);
+    if (markerRegex.test(readme)) {
+      const updated = readme.replace(markerRegex, newSection);
+      fs.writeFileSync(README_PATH, updated, "utf8");
+    }
+  }
+
+  console.log(
+    `Updated live contribution tracker for ${USERNAME}: ${stats.totalContributions} total, ${stats.currentStreak}d streak, ${stats.last7Total} in 7d, ${stats.todayCount} today, ${recentCommits.length} recent commits.`
+  );
+}
+
+main().catch((err) => {
+  console.error("Failed to update live contribution tracker:", err);
+  process.exit(1);
+});
