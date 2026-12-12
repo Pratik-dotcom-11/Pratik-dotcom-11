@@ -82,20 +82,20 @@
   <!-- Header Left: Live Status & Title -->
   <circle cx="34" cy="34" r="5" fill="#10B981" class="live-dot" filter="url(#neonGlow)" />
   <text x="48" y="38" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1.4">LIVE CONTRIBUTION TRACKER</text>
-  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 12, 2026 • 09:57 IST</tspan></text>
+  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 12, 2026 • 09:58 IST</tspan></text>
 
   <!-- Header Right: Dynamic Developer Tier + Animated XP Bar -->
   <rect x="652" y="20" width="224" height="52" rx="10" fill="#0F172A" stroke="#312E81" stroke-width="1" />
   <text x="666" y="39" fill="#A855F7" font-size="11" font-weight="700" letter-spacing="1">LVL 3 • CODE SHIPPER</text>
-  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">226/300</text>
+  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">227/300</text>
   <rect x="666" y="50" width="196" height="8" rx="4" fill="#1E293B" />
-  <rect x="666" y="50" width="99" height="8" rx="4" fill="url(#xpGrad)" />
+  <rect x="666" y="50" width="101" height="8" rx="4" fill="url(#xpGrad)" />
 
   <!-- KPI Row (4 Glassmorphic Cards) -->
   <!-- KPI 1: Total Contributions -->
   <rect x="24" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#1E3A5F" stroke-width="1" />
   <text x="40" y="111" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">226</text>
+  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">227</text>
   <text x="40" y="175" fill="#94A3B8" font-size="11">6 Public Repos • 11 ★ Stars</text>
 
   <!-- KPI 2: Current Streak + Ring -->
@@ -113,13 +113,13 @@
   <!-- KPI 3: 7-Day Momentum -->
   <rect x="456" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#312E81" stroke-width="1" />
   <text x="472" y="111" fill="#A855F7" font-size="10.5" font-weight="700" letter-spacing="1">LAST 7 DAYS</text>
-  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">66 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
-  <text x="472" y="174" fill="#10B981" font-size="11" font-weight="600">▲ +65% vs last week</text>
+  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">67 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
+  <text x="472" y="174" fill="#10B981" font-size="11" font-weight="600">▲ +68% vs last week</text>
 
   <!-- KPI 4: Today's Pushes & Daily Goal -->
   <rect x="672" y="88" width="204" height="104" rx="12" fill="#0D1426" stroke="#065F46" stroke-width="1" />
   <text x="688" y="111" fill="#10B981" font-size="10.5" font-weight="700" letter-spacing="1">TODAY'S PROGRESS</text>
-  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">10 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
+  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">11 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
   <rect x="688" y="157" width="166" height="7" rx="3.5" fill="#1E293B" />
   <rect x="688" y="157" width="166" height="7" rx="3.5" fill="url(#goalGrad)" />
   <text x="688" y="180" fill="#94A3B8" font-size="10.5">Peak Day: <tspan fill="#FF9B50" font-weight="700">26</tspan> (Nov 22)</text>
@@ -127,7 +127,7 @@
   <!-- Bottom Left: 14-Day Commit Pulse Chart -->
   <rect x="24" y="206" width="560" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <text x="40" y="226" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="0.8">14-DAY COMMIT PULSE</text>
-  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day Total: <tspan fill="#E2E8F0" font-weight="700">186</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">6.2/day</tspan></text>
+  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day Total: <tspan fill="#E2E8F0" font-weight="700">187</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">6.2/day</tspan></text>
   <line x1="36" y1="346" x2="570" y2="346" stroke="#1E293B" stroke-width="1" />
   
         <g class="bar-group" style="animation-delay:0.00s">
@@ -209,8 +209,8 @@
         </g>
       
         <g class="bar-group" style="animation-delay:0.71s">
-          <rect x="539" y="282" width="21" height="64" rx="4" fill="url(#barGrad)" />
-          <text x="549.5" y="276" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.9">10</text>
+          <rect x="539" y="276" width="21" height="70" rx="4" fill="url(#barGrad)" />
+          <text x="549.5" y="270" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.9">11</text>
           <text x="549.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">12</text>
         </g>
       
@@ -223,7 +223,7 @@
       <g>
         <text x="610" y="246" fill="#94A3B8" font-size="10.5" font-weight="500">Sun</text>
         <rect x="644" y="238" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="238" width="154" height="8" rx="4" fill="url(#wdGrad)" />
+        <rect x="644" y="238" width="151" height="8" rx="4" fill="url(#wdGrad)" />
         <text x="848" y="246" fill="#CBD5E1" font-size="10" font-weight="600">51</text>
       </g>
     
@@ -237,28 +237,28 @@
       <g>
         <text x="610" y="282" fill="#94A3B8" font-size="10.5" font-weight="500">Tue</text>
         <rect x="644" y="274" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="274" width="66" height="8" rx="4" fill="url(#wdGrad)" />
+        <rect x="644" y="274" width="65" height="8" rx="4" fill="url(#wdGrad)" />
         <text x="848" y="282" fill="#CBD5E1" font-size="10" font-weight="600">22</text>
       </g>
     
       <g>
         <text x="610" y="300" fill="#94A3B8" font-size="10.5" font-weight="500">Wed</text>
         <rect x="644" y="292" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="292" width="81" height="8" rx="4" fill="url(#wdGrad)" />
+        <rect x="644" y="292" width="80" height="8" rx="4" fill="url(#wdGrad)" />
         <text x="848" y="300" fill="#CBD5E1" font-size="10" font-weight="600">27</text>
       </g>
     
       <g>
         <text x="610" y="318" fill="#94A3B8" font-size="10.5" font-weight="500">Thu</text>
         <rect x="644" y="310" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="310" width="51" height="8" rx="4" fill="url(#wdGrad)" />
+        <rect x="644" y="310" width="50" height="8" rx="4" fill="url(#wdGrad)" />
         <text x="848" y="318" fill="#CBD5E1" font-size="10" font-weight="600">17</text>
       </g>
     
       <g>
         <text x="610" y="336" fill="#94A3B8" font-size="10.5" font-weight="500">Fri</text>
         <rect x="644" y="328" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="328" width="90" height="8" rx="4" fill="url(#wdGrad)" />
+        <rect x="644" y="328" width="89" height="8" rx="4" fill="url(#wdGrad)" />
         <text x="848" y="336" fill="#CBD5E1" font-size="10" font-weight="600">30</text>
       </g>
     
@@ -266,7 +266,7 @@
         <text x="610" y="354" fill="#F472B6" font-size="10.5" font-weight="700">Sat</text>
         <rect x="644" y="346" width="196" height="8" rx="4" fill="#131B2E" />
         <rect x="644" y="346" width="196" height="8" rx="4" fill="url(#peakGrad)" />
-        <text x="848" y="354" fill="#CBD5E1" font-size="10" font-weight="600">65</text>
+        <text x="848" y="354" fill="#CBD5E1" font-size="10" font-weight="600">66</text>
       </g>
     
 </svg>
