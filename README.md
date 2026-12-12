@@ -21,6 +21,7 @@
   <a href="https://www.instagram.com/_prytk__/">
     <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
   </a>
+  <br>
   <img src="https://komarev.com/ghpvc/?username=Pratik-dotcom-11&label=PROFILE%20VIEWS&color=8b5cf6&style=for-the-badge" alt="Profile Views" />
 </p>
 
