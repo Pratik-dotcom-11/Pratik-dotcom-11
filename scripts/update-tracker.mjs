@@ -13,6 +13,7 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_USERNAME || "Pratik-dotcom-11";
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN || "";
 const DAILY_GOAL = Number(process.env.DAILY_COMMIT_GOAL || 5);
+const TIMEZONE_OFFSET_MINUTES = Number(process.env.TIMEZONE_OFFSET_MINUTES || 330); // IST (UTC+5:30)
 const ROOT_DIR = process.cwd();
 const ASSETS_DIR = path.join(ROOT_DIR, "assets");
 const README_PATH = path.join(ROOT_DIR, "README.md");
@@ -55,8 +56,19 @@ function formatShortDate(isoDate) {
   return `${MONTHS[(m || 1) - 1]} ${d}`;
 }
 
+function getLocalTodayDate(dateObj = new Date()) {
+  const local = new Date(dateObj.getTime() + TIMEZONE_OFFSET_MINUTES * 60 * 1000);
+  return local.toISOString().slice(0, 10);
+}
+
+function shiftIsoDate(isoDate, deltaDays) {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
+}
+
 function formatIST(dateObj = new Date()) {
-  const ist = new Date(dateObj.getTime() + 5.5 * 60 * 60 * 1000);
+  const ist = new Date(dateObj.getTime() + TIMEZONE_OFFSET_MINUTES * 60 * 1000);
   const mon = MONTHS[ist.getUTCMonth()];
   const day = ist.getUTCDate();
   const yr = ist.getUTCFullYear();
@@ -68,7 +80,7 @@ function formatIST(dateObj = new Date()) {
 function formatCommitTimeIST(isoTimestamp) {
   const d = new Date(isoTimestamp);
   if (Number.isNaN(d.getTime())) return "Recent";
-  const ist = new Date(d.getTime() + 5.5 * 60 * 60 * 1000);
+  const ist = new Date(d.getTime() + TIMEZONE_OFFSET_MINUTES * 60 * 1000);
   const mon = MONTHS[ist.getUTCMonth()];
   const day = ist.getUTCDate();
   const hh = String(ist.getUTCHours()).padStart(2, "0");
@@ -125,8 +137,12 @@ async function fetchJson(url) {
 
 async function fetchGraphQLContributions() {
   if (!TOKEN) return null;
+  const todayLocal = getLocalTodayDate();
+  const fromIso = `${shiftIsoDate(todayLocal, -364)}T00:00:00Z`;
+  const toIso = `${todayLocal}T23:59:59Z`;
+
   const query = `
-    query($login: String!) {
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         name
         followers { totalCount }
@@ -141,7 +157,7 @@ async function fetchGraphQLContributions() {
             isPrivate
           }
         }
-        contributionsCollection {
+        contributionsCollection(from: $from, to: $to) {
           totalCommitContributions
           totalPullRequestContributions
           totalIssueContributions
@@ -168,7 +184,7 @@ async function fetchGraphQLContributions() {
       ...API_HEADERS,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ query, variables: { login: USERNAME } }),
+    body: JSON.stringify({ query, variables: { login: USERNAME, from: fromIso, to: toIso } }),
   });
 
   if (!res.ok) return null;
@@ -177,19 +193,7 @@ async function fetchGraphQLContributions() {
   return json.data.user;
 }
 
-async function fetchPublicCalendarFallback() {
-  const res = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
-    headers: {
-      "User-Agent": `${USERNAME}-live-contribution-tracker`,
-      "Cache-Control": "no-cache",
-      Pragma: "no-cache",
-    },
-  });
-  if (!res.ok) {
-    throw new Error(`Could not fetch public contributions calendar: HTTP ${res.status}`);
-  }
-  const html = await res.text();
-
+function parseContributionsHtml(html) {
   // Map tooltip id -> numeric count
   const tooltipCounts = new Map();
   const tipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
@@ -217,8 +221,50 @@ async function fetchPublicCalendarFallback() {
     const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
     days.push({ date, count, level, weekday });
   }
+  return days;
+}
 
-  days.sort((a, b) => a.date.localeCompare(b.date));
+async function fetchPublicCalendarFallback() {
+  const todayLocal = getLocalTodayDate();
+  const localYear = todayLocal.slice(0, 4);
+  const headers = {
+    "User-Agent": `${USERNAME}-live-contribution-tracker`,
+    "Cache-Control": "no-cache",
+    Pragma: "no-cache",
+  };
+
+  // Fetch both the rolling year calendar and the current local year calendar so
+  // post-midnight IST commits (18:30–23:59 UTC) are never truncated by UTC date cutoff
+  const [rollingRes, yearRes] = await Promise.all([
+    fetch(`https://github.com/users/${USERNAME}/contributions`, { headers }),
+    fetch(
+      `https://github.com/users/${USERNAME}/contributions?from=${localYear}-01-01&to=${localYear}-12-31`,
+      { headers }
+    ).catch(() => null),
+  ]);
+
+  if (!rollingRes.ok) {
+    throw new Error(`Could not fetch public contributions calendar: HTTP ${rollingRes.status}`);
+  }
+
+  const rollingDays = parseContributionsHtml(await rollingRes.text());
+  const yearDays = yearRes && yearRes.ok ? parseContributionsHtml(await yearRes.text()) : [];
+
+  const minRollingDate =
+    rollingDays.length > 0
+      ? rollingDays.reduce((min, d) => (d.date < min ? d.date : min), rollingDays[0].date)
+      : shiftIsoDate(todayLocal, -364);
+
+  const byDate = new Map();
+  for (const d of [...rollingDays, ...yearDays]) {
+    if (d.date < minRollingDate || d.date > todayLocal) continue;
+    const prev = byDate.get(d.date);
+    if (!prev || d.count > prev.count) {
+      byDate.set(d.date, d);
+    }
+  }
+
+  const days = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
   const totalContributions = days.reduce((sum, d) => sum + d.count, 0);
 
   return { days, totalContributions };
@@ -796,35 +842,42 @@ async function main() {
   let totalStars = 0;
 
   const hasFullPat = Boolean(process.env.GH_PAT);
+  const todayLocal = getLocalTodayDate();
   const [gqlUser, publicCal, publicRepoSummary] = await Promise.all([
     fetchGraphQLContributions().catch(() => null),
-    hasFullPat ? Promise.resolve(null) : fetchPublicCalendarFallback().catch(() => null),
+    fetchPublicCalendarFallback().catch(() => null),
     hasFullPat ? Promise.resolve(null) : fetchPublicReposFallback().catch(() => null),
   ]);
 
   if (gqlUser) {
     const cal = gqlUser.contributionsCollection.contributionCalendar;
-    const gqlDays = cal.weeks.flatMap((w) =>
-      w.contributionDays.map((d) => ({
-        date: d.date,
-        count: d.contributionCount,
-        weekday: d.weekday,
-      }))
-    );
-    const gqlToday = gqlDays[gqlDays.length - 1]?.count || 0;
-    const pubToday = publicCal?.days?.[publicCal.days.length - 1]?.count || 0;
+    const gqlDays = cal.weeks
+      .flatMap((w) =>
+        w.contributionDays.map((d) => ({
+          date: d.date,
+          count: d.contributionCount,
+          weekday: d.weekday,
+        }))
+      )
+      .filter((d) => d.date <= todayLocal);
 
-    if (
-      publicCal &&
-      (publicCal.totalContributions > cal.totalContributions ||
-        (publicCal.totalContributions === cal.totalContributions && pubToday > gqlToday))
-    ) {
-      days = publicCal.days;
-      totalContributions = publicCal.totalContributions;
-    } else {
-      days = gqlDays;
-      totalContributions = cal.totalContributions;
+    // Merge GraphQL calendar with IST-aware public calendar per date so neither
+    // private contributions (from GH_PAT) nor post-midnight IST commits are missed
+    const mergedByDate = new Map();
+    for (const d of gqlDays) {
+      mergedByDate.set(d.date, d);
     }
+    if (publicCal?.days?.length) {
+      for (const d of publicCal.days) {
+        if (d.date > todayLocal) continue;
+        const prev = mergedByDate.get(d.date);
+        if (!prev || d.count > prev.count) {
+          mergedByDate.set(d.date, d);
+        }
+      }
+    }
+    days = Array.from(mergedByDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+    totalContributions = days.reduce((sum, d) => sum + d.count, 0);
 
     const gqlRepos = gqlUser.repositories.nodes.map((r) => ({
       name: r.name,
