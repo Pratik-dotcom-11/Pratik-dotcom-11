@@ -104,6 +104,17 @@ function getRankTier(total) {
   return { ...current, progress };
 }
 
+function decodeEntities(str = "") {
+  return String(str)
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function fetchJson(url) {
   const res = await fetch(url, { headers: API_HEADERS });
   if (!res.ok) {
@@ -209,39 +220,168 @@ async function fetchPublicCalendarFallback() {
   return { days, totalContributions };
 }
 
+async function fetchPublicReposFallback() {
+  // Try authenticated/unauthenticated API first only if we have a token; otherwise go straight to GitHub web HTML (no 60/hr IP rate limit)
+  if (TOKEN) {
+    try {
+      const [userProfile, publicRepoList] = await Promise.all([
+        fetchJson(`https://api.github.com/users/${USERNAME}`),
+        fetchJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`),
+      ]);
+      const repos = (Array.isArray(publicRepoList) ? publicRepoList : [])
+        .filter((r) => !r.fork)
+        .map((r) => ({
+          name: r.name,
+          url: r.html_url,
+          stars: r.stargazers_count || 0,
+          pushedAt: r.pushed_at,
+          isPrivate: false,
+        }));
+      return {
+        publicRepos: userProfile.public_repos || repos.length,
+        repos,
+        totalStars: repos.reduce((s, r) => s + r.stars, 0),
+      };
+    } catch {
+      // Fall through to HTML scraping
+    }
+  }
+
+  const res = await fetch(`https://github.com/${USERNAME}?tab=repositories`, {
+    headers: { "User-Agent": `${USERNAME}-live-contribution-tracker` },
+  });
+  if (!res.ok) {
+    throw new Error(`Could not fetch public repositories: HTTP ${res.status}`);
+  }
+  const html = await res.text();
+
+  const starMap = new Map();
+  const starRegex = new RegExp(
+    `href="/${USERNAME}/([^/"]+)/stargazers"[^>]*>[\\s\\S]*?</svg>\\s*([\\d,]+)`,
+    "gi"
+  );
+  let m;
+  while ((m = starRegex.exec(html)) !== null) {
+    starMap.set(m[1], Number(m[2].replace(/,/g, "")) || 0);
+  }
+
+  const seen = new Set();
+  const repos = [];
+  const repoRegex = /itemprop="name codeRepository"[^>]*>\s*([^\s<]+)/g;
+  while ((m = repoRegex.exec(html)) !== null) {
+    const name = m[1].trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    repos.push({
+      name,
+      url: `https://github.com/${USERNAME}/${name}`,
+      stars: starMap.get(name) || 0,
+      pushedAt: "",
+      isPrivate: false,
+    });
+  }
+
+  const totalStars = repos.reduce((s, r) => s + r.stars, 0);
+  return {
+    publicRepos: repos.length,
+    repos,
+    totalStars,
+  };
+}
+
+async function fetchRepoCommitsAtom(repo) {
+  const res = await fetch(`https://github.com/${USERNAME}/${repo.name}/commits.atom`, {
+    headers: { "User-Agent": `${USERNAME}-live-contribution-tracker` },
+  });
+  if (!res.ok) return [];
+  const xml = await res.text();
+  const entries = [];
+  const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
+  let match;
+  while ((match = entryRegex.exec(xml)) !== null) {
+    const block = match[1];
+    const idM = block.match(/Grit::Commit\/([a-f0-9]+)/i);
+    const linkM = block.match(/<link[^>]*href="([^"]+)"/);
+    const preM = block.match(/&lt;pre[^&]*&gt;([\s\S]*?)&lt;\/pre&gt;/);
+    const titleM = block.match(/<title[^>]*>([\s\S]*?)<\/title>/);
+    const updatedM = block.match(/<updated>([^<]+)<\/updated>/);
+    const authorM = block.match(/<author>[\s\S]*?<name>([^<]+)<\/name>/);
+
+    const shaFull = idM ? idM[1] : "";
+    const sha = shaFull.slice(0, 7);
+    const rawMsg = preM ? decodeEntities(preM[1]) : decodeEntities(titleM ? titleM[1] : "");
+    const msg = rawMsg.split("\n")[0].trim();
+    const authorName = authorM ? authorM[1].trim() : "";
+
+    if (
+      !sha ||
+      msg.includes("[skip ci]") ||
+      msg.toLowerCase().includes("auto-update live contribution") ||
+      authorName.includes("github-actions")
+    ) {
+      continue;
+    }
+
+    entries.push({
+      repo: repo.name,
+      repoUrl: repo.url || `https://github.com/${USERNAME}/${repo.name}`,
+      sha,
+      url: linkM ? linkM[1] : `https://github.com/${USERNAME}/${repo.name}/commit/${shaFull}`,
+      message: msg || "Updated repository",
+      date: updatedM ? updatedM[1].trim() : "",
+    });
+    if (entries.length >= 6) break;
+  }
+  return entries;
+}
+
 async function fetchRecentCommits(repos) {
   const activeRepos = repos.slice(0, 6);
   const commitResults = [];
 
   for (const repo of activeRepos) {
     if (repo.isPrivate) continue;
-    try {
-      const commits = await fetchJson(
-        `https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=6`
-      );
-      if (!Array.isArray(commits)) continue;
-      for (const item of commits) {
-        const msg = (item.commit?.message || "").split("\n")[0].trim();
-        const authorName = item.commit?.author?.name || "";
-        // Exclude automated workflow commits so only real coding activity shows up
-        if (
-          msg.includes("[skip ci]") ||
-          msg.toLowerCase().includes("auto-update live contribution") ||
-          authorName.includes("github-actions")
-        ) {
-          continue;
+
+    let loaded = false;
+    if (TOKEN) {
+      try {
+        const commits = await fetchJson(
+          `https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=6`
+        );
+        if (Array.isArray(commits)) {
+          for (const item of commits) {
+            const msg = (item.commit?.message || "").split("\n")[0].trim();
+            const authorName = item.commit?.author?.name || "";
+            if (
+              msg.includes("[skip ci]") ||
+              msg.toLowerCase().includes("auto-update live contribution") ||
+              authorName.includes("github-actions")
+            ) {
+              continue;
+            }
+            commitResults.push({
+              repo: repo.name,
+              repoUrl: repo.url || repo.html_url || `https://github.com/${USERNAME}/${repo.name}`,
+              sha: (item.sha || "").slice(0, 7),
+              url: item.html_url || `https://github.com/${USERNAME}/${repo.name}/commit/${item.sha}`,
+              message: msg || "Updated repository",
+              date: item.commit?.author?.date || item.commit?.committer?.date || "",
+            });
+          }
+          loaded = true;
         }
-        commitResults.push({
-          repo: repo.name,
-          repoUrl: repo.url || repo.html_url || `https://github.com/${USERNAME}/${repo.name}`,
-          sha: (item.sha || "").slice(0, 7),
-          url: item.html_url || `https://github.com/${USERNAME}/${repo.name}/commit/${item.sha}`,
-          message: msg || "Updated repository",
-          date: item.commit?.author?.date || item.commit?.committer?.date || "",
-        });
+      } catch {
+        // Fall back to rate-limit-free Atom feed below
       }
-    } catch {
-      // Skip repos with rate limits or empty history gracefully
+    }
+
+    if (!loaded) {
+      try {
+        const atomCommits = await fetchRepoCommitsAtom(repo);
+        commitResults.push(...atomCommits);
+      } catch {
+        // Skip repo cleanly if unavailable
+      }
     }
   }
 
@@ -664,24 +804,15 @@ async function main() {
     publicRepos = repos.filter((r) => !r.isPrivate).length;
     totalStars = repos.reduce((s, r) => s + (r.stars || 0), 0);
   } else {
-    const [calendar, userProfile, publicRepoList] = await Promise.all([
+    const [calendar, repoSummary] = await Promise.all([
       fetchPublicCalendarFallback(),
-      fetchJson(`https://api.github.com/users/${USERNAME}`),
-      fetchJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`),
+      fetchPublicReposFallback(),
     ]);
     days = calendar.days;
     totalContributions = calendar.totalContributions;
-    publicRepos = userProfile.public_repos || publicRepoList.length;
-    repos = (Array.isArray(publicRepoList) ? publicRepoList : [])
-      .filter((r) => !r.fork)
-      .map((r) => ({
-        name: r.name,
-        url: r.html_url,
-        stars: r.stargazers_count || 0,
-        pushedAt: r.pushed_at,
-        isPrivate: false,
-      }));
-    totalStars = repos.reduce((s, r) => s + r.stars, 0);
+    publicRepos = repoSummary.publicRepos;
+    repos = repoSummary.repos;
+    totalStars = repoSummary.totalStars;
   }
 
   const recentCommits = await fetchRecentCommits(repos);
