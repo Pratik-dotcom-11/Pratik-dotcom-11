@@ -31,7 +31,6 @@
 
 ## 👨‍💻 About Me
 
-<img align="right" width="270" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" alt="Animated Developer Coding" />
 
 - 🎓 First-year B.Tech student specializing in **Computer Science & Engineering ( CORE )**.
 - 💻 Interested in software development, artificial intelligence, and modern web technologies.
