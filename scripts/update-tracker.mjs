@@ -588,6 +588,7 @@ function buildLiveTrackerSvg(stats, meta) {
 }
 
 function buildReadmeLiveSection(stats, recentCommits, meta) {
+  const cacheBust = `${stats.totalContributions}-${stats.todayCount}-${recentCommits[0]?.sha || "0"}-${Date.now()}`;
   const commitRows =
     recentCommits.length > 0
       ? recentCommits
@@ -614,7 +615,7 @@ function buildReadmeLiveSection(stats, recentCommits, meta) {
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=${cacheBust}" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -628,7 +629,7 @@ ${commitRows}
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 30 minutes via GitHub Actions • Last sync: <b>${formatIST(new Date())}</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 10 minutes via GitHub Actions • Last sync: <b>${formatIST(new Date())}</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->`;
 }
@@ -701,10 +702,14 @@ async function main() {
     publicRepos: meta.publicRepos,
     totalStars: meta.totalStars,
     latestCommitSha: recentCommits[0]?.sha || "",
+    recentShas: recentCommits.map((c) => c.sha).join(","),
   };
 
   const forceUpdate = process.env.FORCE_UPDATE === "true";
-  const assetsExist = fs.existsSync(trackerSvgPath);
+  const readmeHasCacheBust =
+    fs.existsSync(README_PATH) &&
+    /src="\.\/assets\/live-tracker\.svg\?v=[^"]+"/.test(fs.readFileSync(README_PATH, "utf8"));
+  const assetsExist = fs.existsSync(trackerSvgPath) && readmeHasCacheBust;
 
   if (!forceUpdate && assetsExist && fs.existsSync(statePath)) {
     try {

@@ -146,7 +146,7 @@ function renderMarkdownToHtml(markdown) {
       // Cache-bust local SVG assets on preview load so live syncs always show immediately
       const bust = Date.now();
       const rewritten = line.replace(
-        /src="\.\/assets\/([^"?]+\.svg)"/g,
+        /src="\.\/assets\/([^"?]+\.svg)(?:\?[^"]*)?"/g,
         `src="/assets/$1?t=${bust}"`
       );
       html.push(rewritten);

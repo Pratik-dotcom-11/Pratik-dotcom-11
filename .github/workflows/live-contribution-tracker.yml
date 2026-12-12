@@ -2,8 +2,8 @@ name: Live Contribution Tracker
 
 on:
   schedule:
-    # Auto-check for new commits & contributions across all repos every 30 minutes
-    - cron: "*/30 * * * *"
+    # Auto-check for new commits & contributions across all repos every 10 minutes
+    - cron: "*/10 * * * *"
   push:
     branches:
       - main
@@ -41,6 +41,9 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
         run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            sleep 20
+          fi
           node scripts/update-tracker.mjs
           if git diff --quiet assets/tracker-state.json && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "${{ github.event_name }}" != "push" ]; then
             echo "changed=false" >> $GITHUB_OUTPUT

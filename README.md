@@ -103,7 +103,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=227-11-996101c-1797050074491" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -122,7 +122,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 30 minutes via GitHub Actions • Last sync: <b>Dec 12, 2026 • 09:58 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 10 minutes via GitHub Actions • Last sync: <b>Dec 12, 2026 • 10:04 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
