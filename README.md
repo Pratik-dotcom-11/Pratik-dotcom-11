@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-266-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
-  <img src="https://img.shields.io/badge/LIVE_STREAK-22_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-106_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-50_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-272-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/LIVE_STREAK-23_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-97_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-6_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-11-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg?v=266-50-933e710-1797100227153" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=272-6-ec00f03-1797105432313" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,17 +112,17 @@
 
 | Repository | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :--- | :---: | :---: |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | refactor(tracker): parameterize timezone offset for date calc… | [`ec00f03`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/ec00f03671100d965115ced4783b13ebdb840e22) | Dec 13, 01:26 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | refactor(about): update bio copy and add asset image | [`9d3decb`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/9d3decb4634d4ec3d4135551c990e98a547ff061) | Dec 13, 01:11 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | refactor(intro): update cinematic intro animation and duration | [`fba7568`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fba756831403775aa6ca995cab84ba228e93f3c1) | Dec 13, 00:46 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | Update README.md | [`933e710`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/933e710a382d72945e546253bf9629be7efa17d4) | Dec 12, 23:59 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | fix(hero): adjust text typography and padding for editorial h… | [`c02fc66`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/c02fc665d3b573d3e1bbfa72291883cfec33103a) | Dec 12, 23:51 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | refactor(typography): update fonts and refine editorial styles | [`5657120`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/56571208b598b74e27e143e6c0ff5583c1f3c1ef) | Dec 12, 23:50 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | chore: update contribution metrics and optimize tracker workf… | [`0f11277`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/0f11277f1a334b8855a876c19c573af511e1921b) | Dec 12, 15:44 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | Polish application motion and page transitions | [`0e4fc0b`](https://github.com/Pratik-dotcom-11/Subpilot/commit/0e4fc0bda5a12e341ccf45606b5a2f2e4117e0e4) | Dec 11, 22:06 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | Fix merchant checkout table permissions | [`c06cf32`](https://github.com/Pratik-dotcom-11/Subpilot/commit/c06cf323f01ef07a11c6d495365fce2ac52e6964) | Dec 11, 21:31 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 13, 2026 • 00:00 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 13, 2026 • 01:27 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
