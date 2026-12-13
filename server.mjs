@@ -168,6 +168,7 @@ function buildPreviewPage(readmeHtml, state) {
   const total = state?.totalContributions ?? "—";
   const streak = state?.currentStreak ?? "—";
   const today = state?.todayCount ?? "—";
+  const latestSha = state?.latestCommitSha || "—";
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -380,6 +381,8 @@ function buildPreviewPage(readmeHtml, state) {
       <span>Streak: <strong>${streak}d</strong></span>
       <span>·</span>
       <span>Today: <strong>${today}</strong></span>
+      <span>·</span>
+      <span>Latest: <strong>${latestSha}</strong></span>
     </div>
     <div class="actions">
       <button id="themeBtn" type="button">Light Mode</button>

@@ -41,8 +41,38 @@ function escapeMd(str = "") {
     .replace(/\|/g, "\\|")
     .replace(/\[/g, "\\[")
     .replace(/\]/g, "\\]")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
     .replace(/\r?\n/g, " ")
     .trim();
+}
+
+function classifyCommit(message = "") {
+  const lower = String(message).trim().toLowerCase();
+  const match = lower.match(/^(feat|fix|refactor|chore|docs|style|perf|test|build|ci)(\([^)]+\))?:/);
+  const type = match ? match[1] : "";
+  if (type === "feat" || lower.startsWith("add ") || lower.startsWith("create ")) {
+    return { tag: "FEAT", md: "✨ feat", color: "#10B981" };
+  }
+  if (type === "fix" || lower.includes("fix ")) {
+    return { tag: "FIX", md: "🐛 fix", color: "#F43F5E" };
+  }
+  if (type === "refactor") {
+    return { tag: "REFACTOR", md: "♻️ refactor", color: "#38BDF8" };
+  }
+  if (type === "perf") {
+    return { tag: "PERF", md: "⚡ perf", color: "#F59E0B" };
+  }
+  if (type === "style") {
+    return { tag: "STYLE", md: "🎨 style", color: "#EC4899" };
+  }
+  if (type === "docs" || lower.includes("readme")) {
+    return { tag: "DOCS", md: "📝 docs", color: "#A855F7" };
+  }
+  if (type === "chore" || type === "build" || type === "ci") {
+    return { tag: type.toUpperCase(), md: `⚙️ ${type}`, color: "#94A3B8" };
+  }
+  return { tag: "PUSH", md: "🚀 push", color: "#818CF8" };
 }
 
 function truncate(str, max) {
@@ -394,69 +424,75 @@ async function fetchRepoCommitsAtom(repo) {
 }
 
 async function fetchRecentCommits(repos) {
-  const activeRepos = repos.slice(0, 6);
-  const commitResults = [];
+  const activeRepos = repos.filter((r) => !r.isPrivate).slice(0, 8);
 
-  for (const repo of activeRepos) {
-    if (repo.isPrivate) continue;
-
-    let loaded = false;
-    if (TOKEN) {
-      try {
-        const commits = await fetchJson(
-          `https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=6`
-        );
-        if (Array.isArray(commits)) {
-          for (const item of commits) {
-            const msg = (item.commit?.message || "").split("\n")[0].trim();
-            const authorName = item.commit?.author?.name || "";
-            if (
-              msg.includes("[skip ci]") ||
-              msg.toLowerCase().includes("auto-update live contribution") ||
-              authorName.includes("github-actions")
-            ) {
-              continue;
+  const perRepoCommits = await Promise.all(
+    activeRepos.map(async (repo) => {
+      if (TOKEN) {
+        try {
+          const commits = await fetchJson(
+            `https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=8`
+          );
+          if (Array.isArray(commits)) {
+            const list = [];
+            for (const item of commits) {
+              const msg = (item.commit?.message || "").split("\n")[0].trim();
+              const authorName = item.commit?.author?.name || "";
+              if (
+                msg.includes("[skip ci]") ||
+                msg.toLowerCase().includes("auto-update live contribution") ||
+                authorName.includes("github-actions")
+              ) {
+                continue;
+              }
+              list.push({
+                repo: repo.name,
+                repoUrl: repo.url || repo.html_url || `https://github.com/${USERNAME}/${repo.name}`,
+                sha: (item.sha || "").slice(0, 7),
+                url: item.html_url || `https://github.com/${USERNAME}/${repo.name}/commit/${item.sha}`,
+                message: msg || "Updated repository",
+                date: item.commit?.author?.date || item.commit?.committer?.date || "",
+              });
             }
-            commitResults.push({
-              repo: repo.name,
-              repoUrl: repo.url || repo.html_url || `https://github.com/${USERNAME}/${repo.name}`,
-              sha: (item.sha || "").slice(0, 7),
-              url: item.html_url || `https://github.com/${USERNAME}/${repo.name}/commit/${item.sha}`,
-              message: msg || "Updated repository",
-              date: item.commit?.author?.date || item.commit?.committer?.date || "",
-            });
+            return list;
           }
-          loaded = true;
+        } catch {
+          // Fall back to rate-limit-free Atom feed below
         }
-      } catch {
-        // Fall back to rate-limit-free Atom feed below
       }
-    }
 
-    if (!loaded) {
       try {
-        const atomCommits = await fetchRepoCommitsAtom(repo);
-        commitResults.push(...atomCommits);
+        return await fetchRepoCommitsAtom(repo);
       } catch {
-        // Skip repo cleanly if unavailable
+        return [];
       }
+    })
+  );
+
+  const seenShas = new Set();
+  const commitResults = [];
+  for (const list of perRepoCommits) {
+    for (const c of list) {
+      if (!c.sha || seenShas.has(c.sha)) continue;
+      seenShas.add(c.sha);
+      commitResults.push(c);
     }
   }
 
   commitResults.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  // Diversify feed: keep at most 2 recent commits per repository so active projects shine
+  // Keep up to 3 commits per active repo (max 8 rows) so today's rapid pushes stay visible alongside other repos
   const repoCounts = new Map();
-  const diversified = [];
+  const curated = [];
   for (const c of commitResults) {
     const count = repoCounts.get(c.repo) || 0;
-    if (count < 2) {
-      diversified.push(c);
+    if (count < 3) {
+      curated.push(c);
       repoCounts.set(c.repo, count + 1);
     }
-    if (diversified.length >= 6) break;
+    if (curated.length >= 8) break;
   }
-  return diversified;
+  return curated;
 }
 
 function computeStats(days, totalContributions) {
@@ -578,9 +614,9 @@ function computeStats(days, totalContributions) {
   };
 }
 
-function buildLiveTrackerSvg(stats, meta) {
+function buildLiveTrackerSvg(stats, meta, recentCommits = []) {
   const W = 900;
-  const H = 408;
+  const H = 468;
   const syncStamp = formatIST(new Date());
   const goalPct = Math.min(1, stats.todayCount / Math.max(1, DAILY_GOAL));
   const goalBarW = Math.max(8, Math.round(166 * goalPct));
@@ -591,7 +627,7 @@ function buildLiveTrackerSvg(stats, meta) {
   const streakRatio = Math.min(1, Math.max(0.08, stats.currentStreak / Math.max(30, stats.longestStreak || 30)));
   const streakDashOffset = (streakCircumference * (1 - streakRatio)).toFixed(2);
 
-  // 14-day bar chart
+  // 14-day bar chart (perceptual power curve so peak days don't flatten smaller active days)
   const chartX = 36;
   const chartY = 232;
   const chartW = 532;
@@ -602,28 +638,33 @@ function buildLiveTrackerSvg(stats, meta) {
 
   const barElements = stats.last14
     .map((d, i) => {
-      const h = d.count === 0 ? 4 : Math.max(10, Math.round((d.count / max14) * (chartH - 18)));
+      const isToday = i === stats.last14.length - 1;
+      const ratio = d.count > 0 ? Math.pow(d.count / max14, 0.68) : 0;
+      const h = d.count === 0 ? 4 : Math.max(12, Math.round(ratio * (chartH - 18)));
       const x = Math.round(chartX + i * slotW + (slotW - barW) / 2);
       const y = chartY + chartH - h;
-      const fill = d.count === 0 ? "#1E293B" : "url(#barGrad)";
+      const fill = d.count === 0 ? "#1E293B" : isToday ? "url(#goalGrad)" : "url(#barGrad)";
       const delay = (i * 0.055).toFixed(2);
       const dayNum = d.date.split("-")[2];
       const countLabel =
         d.count > 0
-          ? `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.9">${d.count}</text>`
+          ? `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="${isToday ? "#10B981" : "#E2E8F0"}" font-size="10" font-weight="${isToday ? "800" : "600"}" opacity="0.95">${d.count}</text>`
           : "";
-      const glowAttr = d.count === max14 && d.count > 0 ? ' filter="url(#neonGlow)"' : "";
+      const glowAttr = (d.count === max14 || isToday) && d.count > 0 ? ' filter="url(#neonGlow)"' : "";
+      const strokeAttr = isToday && d.count > 0 ? ' stroke="#34D399" stroke-width="1"' : "";
       return `
         <g class="bar-group" style="animation-delay:${delay}s">
-          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}"${glowAttr} />
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}"${glowAttr}${strokeAttr} />
           ${countLabel}
-          <text x="${x + barW / 2}" y="${chartY + chartH + 16}" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">${dayNum}</text>
+          <text x="${x + barW / 2}" y="${chartY + chartH + 16}" text-anchor="middle" fill="${isToday ? "#10B981" : "#64748B"}" font-size="10" font-weight="${isToday ? "700" : "500"}">${dayNum}</text>
         </g>
       `;
     })
     .join("");
 
   // Weekday horizontal bars
+  const todayWeekdayIdx = stats.todayDate ? new Date(`${stats.todayDate}T00:00:00Z`).getUTCDay() : -1;
+  const todayWeekdayLabel = WEEKDAYS[todayWeekdayIdx] || "";
   const wdX = 610;
   const wdY = 236;
   const wdMaxW = 196;
@@ -632,11 +673,12 @@ function buildLiveTrackerSvg(stats, meta) {
     const barLen = val === 0 ? 4 : Math.max(8, Math.round((val / stats.maxWeekdayTotal) * wdMaxW));
     const y = wdY + i * 18;
     const isPeak = label === stats.topWeekday && val > 0;
-    const fill = isPeak ? "url(#peakGrad)" : "url(#wdGrad)";
-    const textFill = isPeak ? "#F472B6" : "#94A3B8";
+    const isTodayWd = i === todayWeekdayIdx && !isPeak;
+    const fill = isPeak ? "url(#peakGrad)" : isTodayWd ? "url(#goalGrad)" : "url(#wdGrad)";
+    const textFill = isPeak ? "#F472B6" : isTodayWd ? "#34D399" : "#94A3B8";
     return `
       <g>
-        <text x="${wdX}" y="${y + 10}" fill="${textFill}" font-size="10.5" font-weight="${isPeak ? "700" : "500"}">${label}</text>
+        <text x="${wdX}" y="${y + 10}" fill="${textFill}" font-size="10.5" font-weight="${isPeak || isTodayWd ? "700" : "500"}">${label}</text>
         <rect x="${wdX + 34}" y="${y + 2}" width="${wdMaxW}" height="8" rx="4" fill="#131B2E" />
         <rect x="${wdX + 34}" y="${y + 2}" width="${barLen}" height="8" rx="4" fill="${fill}" />
         <text x="${wdX + 34 + wdMaxW + 8}" y="${y + 10}" fill="#CBD5E1" font-size="10" font-weight="600">${val}</text>
@@ -644,14 +686,21 @@ function buildLiveTrackerSvg(stats, meta) {
     `;
   }).join("");
 
+  const latest = recentCommits[0];
+  const latestTag = latest ? classifyCommit(latest.message) : { tag: "LIVE", color: "#10B981" };
+  const latestRepo = latest ? truncate(latest.repo, 20) : USERNAME;
+  const latestSha = latest?.sha || "main";
+  const latestMsg = latest ? truncate(latest.message, 52) : "Tracking real-time commits & pushes";
+  const latestTime = latest ? formatCommitTimeIST(latest.date) : syncStamp;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="408" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="${W}" y2="${H}" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#090D16" />
       <stop offset="50%" stop-color="#111229" />
       <stop offset="100%" stop-color="#1B1030" />
     </linearGradient>
-    <linearGradient id="borderGrad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#06B6D4" />
       <stop offset="50%" stop-color="#8B5CF6" />
       <stop offset="100%" stop-color="#EC4899" />
@@ -687,6 +736,7 @@ function buildLiveTrackerSvg(stats, meta) {
     </filter>
     <style>
       text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       @keyframes pulseDot {
         0%, 100% { opacity: 1; transform: scale(1); }
         50% { opacity: 0.45; transform: scale(1.28); }
@@ -773,15 +823,27 @@ function buildLiveTrackerSvg(stats, meta) {
   <!-- Bottom Left: 14-Day Commit Pulse Chart -->
   <rect x="24" y="206" width="560" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <text x="40" y="226" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="0.8">14-DAY COMMIT PULSE</text>
-  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day Total: <tspan fill="#E2E8F0" font-weight="700">${stats.last30Total}</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">${stats.dailyAvg30}/day</tspan></text>
+  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day: <tspan fill="#E2E8F0" font-weight="700">${stats.last30Total}</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">${stats.dailyAvg30}/d</tspan> • <tspan fill="#10B981" font-weight="600">${stats.activeDaysYear}d active</tspan></text>
   <line x1="36" y1="346" x2="570" y2="346" stroke="#1E293B" stroke-width="1" />
   ${barElements}
 
   <!-- Bottom Right: Weekday Rhythm -->
   <rect x="596" y="206" width="280" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <text x="610" y="226" fill="#F472B6" font-size="11.5" font-weight="700" letter-spacing="0.8">WEEKDAY RHYTHM</text>
-  <text x="862" y="226" text-anchor="end" fill="#94A3B8" font-size="10.5">Peak: <tspan fill="#FF9B50" font-weight="700">${escapeXml(stats.topWeekday)}</tspan></text>
+  <text x="862" y="226" text-anchor="end" fill="#94A3B8" font-size="10.5">Peak: <tspan fill="#FF9B50" font-weight="700">${escapeXml(stats.topWeekday)}</tspan>${todayWeekdayLabel ? ` • Today: <tspan fill="#34D399" font-weight="700">${escapeXml(todayWeekdayLabel)}</tspan>` : ""}</text>
   ${weekdayElements}
+
+  <!-- Live Latest Push Spotlight Bar -->
+  <rect x="24" y="398" width="852" height="50" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <circle cx="44" cy="423" r="4" fill="#10B981" class="live-dot" />
+  <text x="56" y="427" fill="#10B981" font-size="10" font-weight="700" letter-spacing="1">LATEST PUSH</text>
+  <rect x="138" y="411" width="66" height="22" rx="6" fill="#111C33" stroke="${latestTag.color}" stroke-width="0.9" />
+  <text x="171" y="426" text-anchor="middle" fill="${latestTag.color}" font-size="9.5" font-weight="700" letter-spacing="0.6">${escapeXml(latestTag.tag)}</text>
+  <text x="216" y="427" fill="#38BDF8" font-size="12" font-weight="700">${escapeXml(latestRepo)}</text>
+  <rect x="352" y="411" width="68" height="22" rx="6" fill="#172036" stroke="#334155" stroke-width="1" />
+  <text x="386" y="426" text-anchor="middle" fill="#A855F7" class="mono" font-size="11" font-weight="700">${escapeXml(latestSha)}</text>
+  <text x="432" y="427" fill="#E2E8F0" font-size="11.5" font-weight="500">${escapeXml(latestMsg)}</text>
+  <text x="862" y="427" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">${escapeXml(latestTime)}</text>
 </svg>`;
 }
 
@@ -790,12 +852,16 @@ function buildReadmeLiveSection(stats, recentCommits, meta) {
   const commitRows =
     recentCommits.length > 0
       ? recentCommits
-          .map(
-            (c) =>
-              `| [**${escapeMd(c.repo)}**](${c.repoUrl}) | ${escapeMd(truncate(c.message, 62))} | [\`${c.sha}\`](${c.url}) | ${formatCommitTimeIST(c.date)} |`
-          )
+          .map((c) => {
+            const cls = classifyCommit(c.message);
+            const commitDayLocal = c.date ? getLocalTodayDate(new Date(c.date)) : "";
+            const isTodayCommit = commitDayLocal && commitDayLocal === stats.todayDate;
+            const timeText = formatCommitTimeIST(c.date);
+            const displayTime = isTodayCommit ? `🔥 ${timeText}` : timeText;
+            return `| [**${escapeMd(c.repo)}**](${c.repoUrl}) | ${cls.md} | ${escapeMd(truncate(c.message, 56))} | [\`${c.sha}\`](${c.url}) | ${displayTime} |`;
+          })
           .join("\n")
-      : `| [**${USERNAME}**](https://github.com/${USERNAME}) | Building new projects & pushing commits | — | Live |`;
+      : `| [**${USERNAME}**](https://github.com/${USERNAME}) | 🚀 push | Building new projects & pushing commits | — | Live |`;
 
   const streakBadge = `https://img.shields.io/badge/LIVE_STREAK-${stats.currentStreak}_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white`;
   const totalBadge = `https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-${stats.totalContributions}-8B5CF6?style=for-the-badge&logo=git&logoColor=white`;
@@ -820,8 +886,8 @@ function buildReadmeLiveSection(stats, recentCommits, meta) {
 
 <div align="center">
 
-| Repository | Latest Commit | SHA | Timestamp (IST) |
-| :--- | :--- | :---: | :---: |
+| Repository | Type | Latest Commit | SHA | Timestamp (IST) |
+| :--- | :---: | :--- | :---: | :---: |
 ${commitRows}
 
 </div>
@@ -963,7 +1029,7 @@ async function main() {
   }
 
   // Write live animated tracker SVG & state snapshot
-  fs.writeFileSync(trackerSvgPath, buildLiveTrackerSvg(stats, meta), "utf8");
+  fs.writeFileSync(trackerSvgPath, buildLiveTrackerSvg(stats, meta, recentCommits), "utf8");
   fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + "\n", "utf8");
 
   // Update README between markers if present
