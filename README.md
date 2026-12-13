@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-286-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-291-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
   <img src="https://img.shields.io/badge/LIVE_STREAK-23_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-111_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-20_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
-  <img src="https://img.shields.io/badge/STARS_EARNED-11-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-116_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-25_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg?v=286-20-ef79965-1797149409749" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=291-25-45dd5a0-1797177268282" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,19 +112,19 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
+| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | 🔥 Dec 13, 19:08 IST |
+| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | 🔥 Dec 13, 18:43 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(voice): integrate bundled static voice pack assets… | [`62b019e`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/62b019eda4a0c0da6c29712e7f1a2f0eae4c5d36) | 🔥 Dec 13, 17:23 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(avatar): simplify voice narration controls and… | [`ca47a85`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/ca47a85430872572374366e173ce3e7566028af4) | 🔥 Dec 13, 17:03 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(avatar): update voice playback controls and sp… | [`79a190e`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/79a190e1b811244183fa078033ec919c02238806) | 🔥 Dec 13, 16:46 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ♻️ refactor | refactor(tracker): enhance commit classification and up… | [`ef79965`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/ef79965e26c34c649eeb0b3f95d8cbb147a9beb5) | 🔥 Dec 13, 13:39 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: update degree specialization to B.Tech CSE (C… | [`4cb5ffe`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/4cb5ffe582595dd06fe772b6137a689b66bc3f99) | 🔥 Dec 13, 13:31 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(hobbies): normalize SVG transform origins acro… | [`7a624c1`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/7a624c1c907ac7da64a4ac53ab68c027afe2437d) | 🔥 Dec 13, 12:15 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(hobbies): update stickman components and hobby… | [`f1bb11e`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/f1bb11e307e3b9260ce440439ebac97cd1e178d0) | 🔥 Dec 13, 12:04 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ♻️ refactor | refactor(tracker): parameterize timezone offset for dat… | [`ec00f03`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/ec00f03671100d965115ced4783b13ebdb840e22) | 🔥 Dec 13, 01:26 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`933e710`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/933e710a382d72945e546253bf9629be7efa17d4) | Dec 12, 23:59 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🚀 push | Polish application motion and page transitions | [`0e4fc0b`](https://github.com/Pratik-dotcom-11/Subpilot/commit/0e4fc0bda5a12e341ccf45606b5a2f2e4117e0e4) | Dec 11, 22:06 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | Fix merchant checkout table permissions | [`c06cf32`](https://github.com/Pratik-dotcom-11/Subpilot/commit/c06cf323f01ef07a11c6d495365fce2ac52e6964) | Dec 11, 21:31 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 13, 2026 • 13:40 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 13, 2026 • 21:24 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
