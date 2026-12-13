@@ -103,7 +103,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg?v=291-25-45dd5a0-1797177268282" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=291-25-45dd5a0-1797177730954" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -113,7 +113,7 @@
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | 🔥 Dec 13, 19:08 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | 🔥 Dec 13, 18:43 IST |
+| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | 🔥 Dec 13, 18:49 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(voice): integrate bundled static voice pack assets… | [`62b019e`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/62b019eda4a0c0da6c29712e7f1a2f0eae4c5d36) | 🔥 Dec 13, 17:23 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(avatar): simplify voice narration controls and… | [`ca47a85`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/ca47a85430872572374366e173ce3e7566028af4) | 🔥 Dec 13, 17:03 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(avatar): update voice playback controls and sp… | [`79a190e`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/79a190e1b811244183fa078033ec919c02238806) | 🔥 Dec 13, 16:46 IST |
@@ -124,7 +124,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 13, 2026 • 21:24 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 13, 2026 • 21:32 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
