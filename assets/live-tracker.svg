@@ -83,20 +83,20 @@
   <!-- Header Left: Live Status & Title -->
   <circle cx="34" cy="34" r="5" fill="#10B981" class="live-dot" filter="url(#neonGlow)" />
   <text x="48" y="38" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1.4">LIVE CONTRIBUTION TRACKER</text>
-  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 13, 2026 • 21:34 IST</tspan></text>
+  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 14, 2026 • 07:30 IST</tspan></text>
 
   <!-- Header Right: Dynamic Developer Tier + Animated XP Bar -->
   <rect x="652" y="20" width="224" height="52" rx="10" fill="#0F172A" stroke="#312E81" stroke-width="1" />
   <text x="666" y="39" fill="#A855F7" font-size="11" font-weight="700" letter-spacing="1">LVL 3 • CODE SHIPPER</text>
-  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">292/300</text>
+  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">296/300</text>
   <rect x="666" y="50" width="196" height="8" rx="4" fill="#1E293B" />
-  <rect x="666" y="50" width="186" height="8" rx="4" fill="url(#xpGrad)" />
+  <rect x="666" y="50" width="191" height="8" rx="4" fill="url(#xpGrad)" />
 
   <!-- KPI Row (4 Glassmorphic Cards) -->
   <!-- KPI 1: Total Contributions -->
   <rect x="24" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#1E3A5F" stroke-width="1" />
   <text x="40" y="111" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">292</text>
+  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">296</text>
   <text x="40" y="175" fill="#94A3B8" font-size="11">7 Public Repos • 13 ★ Stars</text>
 
   <!-- KPI 2: Current Streak + Ring -->
@@ -114,124 +114,124 @@
   <!-- KPI 3: 7-Day Momentum -->
   <rect x="456" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#312E81" stroke-width="1" />
   <text x="472" y="111" fill="#A855F7" font-size="10.5" font-weight="700" letter-spacing="1">LAST 7 DAYS</text>
-  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">117 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
-  <text x="472" y="174" fill="#10B981" font-size="11" font-weight="600">▲ +154% vs last week</text>
+  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">114 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
+  <text x="472" y="174" fill="#10B981" font-size="11" font-weight="600">▲ +119% vs last week</text>
 
   <!-- KPI 4: Today's Pushes & Daily Goal -->
   <rect x="672" y="88" width="204" height="104" rx="12" fill="#0D1426" stroke="#065F46" stroke-width="1" />
   <text x="688" y="111" fill="#10B981" font-size="10.5" font-weight="700" letter-spacing="1">TODAY'S PROGRESS</text>
-  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">26 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
+  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">0 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
   <rect x="688" y="157" width="166" height="7" rx="3.5" fill="#1E293B" />
-  <rect x="688" y="157" width="166" height="7" rx="3.5" fill="url(#goalGrad)" />
+  <rect x="688" y="157" width="8" height="7" rx="3.5" fill="url(#goalGrad)" />
   <text x="688" y="180" fill="#94A3B8" font-size="10.5">Peak Day: <tspan fill="#FF9B50" font-weight="700">50</tspan> (Dec 12)</text>
 
   <!-- Bottom Left: 14-Day Commit Pulse Chart -->
   <rect x="24" y="206" width="560" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <text x="40" y="226" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="0.8">14-DAY COMMIT PULSE</text>
-  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day: <tspan fill="#E2E8F0" font-weight="700">252</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">8.4/d</tspan> • <tspan fill="#10B981" font-weight="600">31d active</tspan></text>
+  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day: <tspan fill="#E2E8F0" font-weight="700">256</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">8.5/d</tspan> • <tspan fill="#10B981" font-weight="600">31d active</tspan></text>
   <line x1="36" y1="346" x2="570" y2="346" stroke="#1E293B" stroke-width="1" />
   
         <g class="bar-group" style="animation-delay:0.00s">
           <rect x="45" y="334" width="21" height="12" rx="4" fill="url(#barGrad)" />
           <text x="55.5" y="328" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">1</text>
-          <text x="55.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">30</text>
+          <text x="55.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">01</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.06s">
           <rect x="83" y="334" width="21" height="12" rx="4" fill="url(#barGrad)" />
-          <text x="93.5" y="328" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">1</text>
-          <text x="93.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">01</text>
+          <text x="93.5" y="328" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">2</text>
+          <text x="93.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">02</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.11s">
-          <rect x="121" y="334" width="21" height="12" rx="4" fill="url(#barGrad)" />
-          <text x="131.5" y="328" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">2</text>
-          <text x="131.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">02</text>
+          <rect x="121" y="329" width="21" height="17" rx="4" fill="url(#barGrad)" />
+          <text x="131.5" y="323" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">4</text>
+          <text x="131.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">03</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.17s">
-          <rect x="159" y="329" width="21" height="17" rx="4" fill="url(#barGrad)" />
-          <text x="169.5" y="323" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">4</text>
-          <text x="169.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">03</text>
+          <rect x="159" y="314" width="21" height="32" rx="4" fill="url(#barGrad)" />
+          <text x="169.5" y="308" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">10</text>
+          <text x="169.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">04</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.22s">
-          <rect x="197" y="314" width="21" height="32" rx="4" fill="url(#barGrad)" />
-          <text x="207.5" y="308" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">10</text>
-          <text x="207.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">04</text>
+          <rect x="197" y="308" width="21" height="38" rx="4" fill="url(#barGrad)" />
+          <text x="207.5" y="302" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">13</text>
+          <text x="207.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">05</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.28s">
-          <rect x="235" y="308" width="21" height="38" rx="4" fill="url(#barGrad)" />
-          <text x="245.5" y="302" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">13</text>
-          <text x="245.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">05</text>
+          <rect x="235" y="304" width="21" height="42" rx="4" fill="url(#barGrad)" />
+          <text x="245.5" y="298" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">15</text>
+          <text x="245.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">06</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.33s">
-          <rect x="273" y="304" width="21" height="42" rx="4" fill="url(#barGrad)" />
-          <text x="283.5" y="298" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">15</text>
-          <text x="283.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">06</text>
+          <rect x="273" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
+          <text x="283.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
+          <text x="283.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">07</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.39s">
-          <rect x="311" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
-          <text x="321.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
-          <text x="321.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">07</text>
+          <rect x="311" y="323" width="21" height="23" rx="4" fill="url(#barGrad)" />
+          <text x="321.5" y="317" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">6</text>
+          <text x="321.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">08</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.44s">
-          <rect x="349" y="323" width="21" height="23" rx="4" fill="url(#barGrad)" />
-          <text x="359.5" y="317" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">6</text>
-          <text x="359.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">08</text>
+          <rect x="349" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
+          <text x="359.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
+          <text x="359.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">09</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.49s">
           <rect x="387" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
           <text x="397.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
-          <text x="397.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">09</text>
+          <text x="397.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">10</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.55s">
-          <rect x="425" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
-          <text x="435.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
-          <text x="435.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">10</text>
+          <rect x="425" y="306" width="21" height="40" rx="4" fill="url(#barGrad)" />
+          <text x="435.5" y="300" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">14</text>
+          <text x="435.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">11</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.60s">
-          <rect x="463" y="306" width="21" height="40" rx="4" fill="url(#barGrad)" />
-          <text x="473.5" y="300" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">14</text>
-          <text x="473.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">11</text>
+          <rect x="463" y="250" width="21" height="96" rx="4" fill="url(#barGrad)" filter="url(#neonGlow)" />
+          <text x="473.5" y="244" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">50</text>
+          <text x="473.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">12</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.66s">
-          <rect x="501" y="250" width="21" height="96" rx="4" fill="url(#barGrad)" filter="url(#neonGlow)" />
-          <text x="511.5" y="244" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">50</text>
-          <text x="511.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">12</text>
+          <rect x="501" y="278" width="21" height="68" rx="4" fill="url(#barGrad)" />
+          <text x="511.5" y="272" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">30</text>
+          <text x="511.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">13</text>
         </g>
       
         <g class="bar-group" style="animation-delay:0.71s">
-          <rect x="539" y="284" width="21" height="62" rx="4" fill="url(#goalGrad)" filter="url(#neonGlow)" stroke="#34D399" stroke-width="1" />
-          <text x="549.5" y="278" text-anchor="middle" fill="#10B981" font-size="10" font-weight="800" opacity="0.95">26</text>
-          <text x="549.5" y="362" text-anchor="middle" fill="#10B981" font-size="10" font-weight="700">13</text>
+          <rect x="539" y="342" width="21" height="4" rx="4" fill="#1E293B" />
+          
+          <text x="549.5" y="362" text-anchor="middle" fill="#10B981" font-size="10" font-weight="700">14</text>
         </g>
       
 
   <!-- Bottom Right: Weekday Rhythm -->
   <rect x="596" y="206" width="280" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <text x="610" y="226" fill="#F472B6" font-size="11.5" font-weight="700" letter-spacing="0.8">WEEKDAY RHYTHM</text>
-  <text x="862" y="226" text-anchor="end" fill="#94A3B8" font-size="10.5">Peak: <tspan fill="#FF9B50" font-weight="700">Sat</tspan> • Today: <tspan fill="#34D399" font-weight="700">Sun</tspan></text>
+  <text x="862" y="226" text-anchor="end" fill="#94A3B8" font-size="10.5">Peak: <tspan fill="#FF9B50" font-weight="700">Sat</tspan> • Today: <tspan fill="#34D399" font-weight="700">Mon</tspan></text>
   
       <g>
-        <text x="610" y="246" fill="#34D399" font-size="10.5" font-weight="700">Sun</text>
+        <text x="610" y="246" fill="#94A3B8" font-size="10.5" font-weight="500">Sun</text>
         <rect x="644" y="238" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="238" width="144" height="8" rx="4" fill="url(#goalGrad)" />
-        <text x="848" y="246" fill="#CBD5E1" font-size="10" font-weight="600">77</text>
+        <rect x="644" y="238" width="151" height="8" rx="4" fill="url(#wdGrad)" />
+        <text x="848" y="246" fill="#CBD5E1" font-size="10" font-weight="600">81</text>
       </g>
     
       <g>
-        <text x="610" y="264" fill="#94A3B8" font-size="10.5" font-weight="500">Mon</text>
+        <text x="610" y="264" fill="#34D399" font-size="10.5" font-weight="700">Mon</text>
         <rect x="644" y="256" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="256" width="26" height="8" rx="4" fill="url(#wdGrad)" />
+        <rect x="644" y="256" width="26" height="8" rx="4" fill="url(#goalGrad)" />
         <text x="848" y="264" fill="#CBD5E1" font-size="10" font-weight="600">14</text>
       </g>
     
@@ -275,11 +275,11 @@
   <rect x="24" y="398" width="852" height="50" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <circle cx="44" cy="423" r="4" fill="#10B981" class="live-dot" />
   <text x="56" y="427" fill="#10B981" font-size="10" font-weight="700" letter-spacing="1">LATEST PUSH</text>
-  <rect x="138" y="411" width="66" height="22" rx="6" fill="#111C33" stroke="#A855F7" stroke-width="0.9" />
-  <text x="171" y="426" text-anchor="middle" fill="#A855F7" font-size="9.5" font-weight="700" letter-spacing="0.6">DOCS</text>
-  <text x="216" y="427" fill="#38BDF8" font-size="12" font-weight="700">Pratik-dotcom-11</text>
+  <rect x="138" y="411" width="66" height="22" rx="6" fill="#111C33" stroke="#38BDF8" stroke-width="0.9" />
+  <text x="171" y="426" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-weight="700" letter-spacing="0.6">REFACTOR</text>
+  <text x="216" y="427" fill="#38BDF8" font-size="12" font-weight="700">Pratik-Portfolio</text>
   <rect x="352" y="411" width="68" height="22" rx="6" fill="#172036" stroke="#334155" stroke-width="1" />
-  <text x="386" y="426" text-anchor="middle" fill="#A855F7" class="mono" font-size="11" font-weight="700">7c2c59e</text>
-  <text x="432" y="427" fill="#E2E8F0" font-size="11.5" font-weight="500">chore(readme): update live contribution tracker and…</text>
-  <text x="862" y="427" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">Dec 13, 21:33 IST</text>
+  <text x="386" y="426" text-anchor="middle" fill="#A855F7" class="mono" font-size="11" font-weight="700">6c6e4ff</text>
+  <text x="432" y="427" fill="#E2E8F0" font-size="11.5" font-weight="500">refactor(avatar): improve avatar toggle button layo…</text>
+  <text x="862" y="427" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">Dec 13, 23:50 IST</text>
 </svg>
