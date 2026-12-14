@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="468" viewBox="0 0 900 468" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#111229" />
+      <stop offset="100%" stop-color="#1B1030" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="wdGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#FF9B50" />
+    </linearGradient>
+    <linearGradient id="xpGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.28); }
+      }
+      @keyframes riseIn {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-220px); }
+        100% { transform: translateX(920px); }
+      }
+      .live-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseDot 1.8s ease-in-out infinite;
+      }
+      .bar-group {
+        opacity: 0;
+        animation: riseIn 0.55s ease-out forwards;
+      }
+      .scan-line {
+        animation: shimmer 4.5s linear infinite;
+      }
+    </style>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="898" height="466" rx="16" />
+    </clipPath>
+  </defs>
+
+  <!-- Main Card Frame -->
+  <rect x="1" y="1" width="898" height="466" rx="16" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
+
+  <!-- Animated Top Shimmer Bar -->
+  <g clip-path="url(#cardClip)">
+    <rect class="scan-line" x="0" y="0" width="220" height="3" fill="url(#borderGrad)" opacity="0.95" />
+  </g>
+
+  <!-- Header Left: Live Status & Title -->
+  <circle cx="34" cy="34" r="5" fill="#10B981" class="live-dot" filter="url(#neonGlow)" />
+  <text x="48" y="38" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1.4">LIVE CONTRIBUTION TRACKER</text>
+  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 14, 2026 • 13:10 IST</tspan></text>
+
+  <!-- Header Right: Dynamic Developer Tier + Animated XP Bar -->
+  <rect x="652" y="20" width="224" height="52" rx="10" fill="#0F172A" stroke="#312E81" stroke-width="1" />
+  <text x="666" y="39" fill="#EC4899" font-size="11" font-weight="700" letter-spacing="1">LVL 4 • HYPER COMMITTER</text>
+  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">301/600</text>
+  <rect x="666" y="50" width="196" height="8" rx="4" fill="#1E293B" />
+  <rect x="666" y="50" width="12" height="8" rx="4" fill="url(#xpGrad)" />
+
+  <!-- KPI Row (4 Glassmorphic Cards) -->
+  <!-- KPI 1: Total Contributions -->
+  <rect x="24" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#1E3A5F" stroke-width="1" />
+  <text x="40" y="111" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
+  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">301</text>
+  <text x="40" y="175" fill="#94A3B8" font-size="11">7 Public Repos • 13 ★ Stars</text>
+
+  <!-- KPI 2: Current Streak + Ring -->
+  <rect x="240" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#4C1D95" stroke-width="1" />
+  <text x="256" y="111" fill="#F472B6" font-size="10.5" font-weight="700" letter-spacing="1">ACTIVE STREAK</text>
+  <circle cx="288" cy="146" r="22" stroke="#1E293B" stroke-width="5" fill="none" />
+  <circle cx="288" cy="146" r="22" stroke="#EC4899" stroke-width="5" fill="none" stroke-linecap="round"
+    stroke-dasharray="138.23" stroke-dashoffset="27.65"
+    transform="rotate(-90 288 146)" filter="url(#neonGlow)" />
+  <text x="288" y="152" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="800">24</text>
+  <text x="322" y="142" fill="#F8FAFC" font-size="14" font-weight="700">24 Days</text>
+  <text x="322" y="160" fill="#A855F7" font-size="11" font-weight="600">Best: 24 days</text>
+  <text x="322" y="176" fill="#64748B" font-size="10">Nov 21 – Dec 14</text>
+
+  <!-- KPI 3: 7-Day Momentum -->
+  <rect x="456" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#312E81" stroke-width="1" />
+  <text x="472" y="111" fill="#A855F7" font-size="10.5" font-weight="700" letter-spacing="1">LAST 7 DAYS</text>
+  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">119 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
+  <text x="472" y="174" fill="#10B981" font-size="11" font-weight="600">▲ +129% vs last week</text>
+
+  <!-- KPI 4: Today's Pushes & Daily Goal -->
+  <rect x="672" y="88" width="204" height="104" rx="12" fill="#0D1426" stroke="#065F46" stroke-width="1" />
+  <text x="688" y="111" fill="#10B981" font-size="10.5" font-weight="700" letter-spacing="1">TODAY'S PROGRESS</text>
+  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">5 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
+  <rect x="688" y="157" width="166" height="7" rx="3.5" fill="#1E293B" />
+  <rect x="688" y="157" width="166" height="7" rx="3.5" fill="url(#goalGrad)" />
+  <text x="688" y="180" fill="#94A3B8" font-size="10.5">Peak Day: <tspan fill="#FF9B50" font-weight="700">50</tspan> (Dec 12)</text>
+
+  <!-- Bottom Left: 14-Day Commit Pulse Chart -->
+  <rect x="24" y="206" width="560" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <text x="40" y="226" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="0.8">14-DAY COMMIT PULSE</text>
+  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day: <tspan fill="#E2E8F0" font-weight="700">261</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">8.7/d</tspan> • <tspan fill="#10B981" font-weight="600">32d active</tspan></text>
+  <line x1="36" y1="346" x2="570" y2="346" stroke="#1E293B" stroke-width="1" />
+  
+        <g class="bar-group" style="animation-delay:0.00s">
+          <rect x="45" y="334" width="21" height="12" rx="4" fill="url(#barGrad)" />
+          <text x="55.5" y="328" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">1</text>
+          <text x="55.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">01</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.06s">
+          <rect x="83" y="334" width="21" height="12" rx="4" fill="url(#barGrad)" />
+          <text x="93.5" y="328" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">2</text>
+          <text x="93.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">02</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.11s">
+          <rect x="121" y="329" width="21" height="17" rx="4" fill="url(#barGrad)" />
+          <text x="131.5" y="323" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">4</text>
+          <text x="131.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">03</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.17s">
+          <rect x="159" y="314" width="21" height="32" rx="4" fill="url(#barGrad)" />
+          <text x="169.5" y="308" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">10</text>
+          <text x="169.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">04</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.22s">
+          <rect x="197" y="308" width="21" height="38" rx="4" fill="url(#barGrad)" />
+          <text x="207.5" y="302" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">13</text>
+          <text x="207.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">05</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.28s">
+          <rect x="235" y="304" width="21" height="42" rx="4" fill="url(#barGrad)" />
+          <text x="245.5" y="298" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">15</text>
+          <text x="245.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">06</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.33s">
+          <rect x="273" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
+          <text x="283.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
+          <text x="283.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">07</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.39s">
+          <rect x="311" y="323" width="21" height="23" rx="4" fill="url(#barGrad)" />
+          <text x="321.5" y="317" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">6</text>
+          <text x="321.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">08</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.44s">
+          <rect x="349" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
+          <text x="359.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
+          <text x="359.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">09</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.49s">
+          <rect x="387" y="321" width="21" height="25" rx="4" fill="url(#barGrad)" />
+          <text x="397.5" y="315" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">7</text>
+          <text x="397.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">10</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.55s">
+          <rect x="425" y="306" width="21" height="40" rx="4" fill="url(#barGrad)" />
+          <text x="435.5" y="300" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">14</text>
+          <text x="435.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">11</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.60s">
+          <rect x="463" y="250" width="21" height="96" rx="4" fill="url(#barGrad)" filter="url(#neonGlow)" />
+          <text x="473.5" y="244" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">50</text>
+          <text x="473.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">12</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.66s">
+          <rect x="501" y="278" width="21" height="68" rx="4" fill="url(#barGrad)" />
+          <text x="511.5" y="272" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600" opacity="0.95">30</text>
+          <text x="511.5" y="362" text-anchor="middle" fill="#64748B" font-size="10" font-weight="500">13</text>
+        </g>
+      
+        <g class="bar-group" style="animation-delay:0.71s">
+          <rect x="539" y="326" width="21" height="20" rx="4" fill="url(#goalGrad)" filter="url(#neonGlow)" stroke="#34D399" stroke-width="1" />
+          <text x="549.5" y="320" text-anchor="middle" fill="#10B981" font-size="10" font-weight="800" opacity="0.95">5</text>
+          <text x="549.5" y="362" text-anchor="middle" fill="#10B981" font-size="10" font-weight="700">14</text>
+        </g>
+      
+
+  <!-- Bottom Right: Weekday Rhythm -->
+  <rect x="596" y="206" width="280" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <text x="610" y="226" fill="#F472B6" font-size="11.5" font-weight="700" letter-spacing="0.8">WEEKDAY RHYTHM</text>
+  <text x="862" y="226" text-anchor="end" fill="#94A3B8" font-size="10.5">Peak: <tspan fill="#FF9B50" font-weight="700">Sat</tspan> • Today: <tspan fill="#34D399" font-weight="700">Mon</tspan></text>
+  
+      <g>
+        <text x="610" y="246" fill="#94A3B8" font-size="10.5" font-weight="500">Sun</text>
+        <rect x="644" y="238" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="238" width="151" height="8" rx="4" fill="url(#wdGrad)" />
+        <text x="848" y="246" fill="#CBD5E1" font-size="10" font-weight="600">81</text>
+      </g>
+    
+      <g>
+        <text x="610" y="264" fill="#34D399" font-size="10.5" font-weight="700">Mon</text>
+        <rect x="644" y="256" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="256" width="35" height="8" rx="4" fill="url(#goalGrad)" />
+        <text x="848" y="264" fill="#CBD5E1" font-size="10" font-weight="600">19</text>
+      </g>
+    
+      <g>
+        <text x="610" y="282" fill="#94A3B8" font-size="10.5" font-weight="500">Tue</text>
+        <rect x="644" y="274" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="274" width="41" height="8" rx="4" fill="url(#wdGrad)" />
+        <text x="848" y="282" fill="#CBD5E1" font-size="10" font-weight="600">22</text>
+      </g>
+    
+      <g>
+        <text x="610" y="300" fill="#94A3B8" font-size="10.5" font-weight="500">Wed</text>
+        <rect x="644" y="292" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="292" width="50" height="8" rx="4" fill="url(#wdGrad)" />
+        <text x="848" y="300" fill="#CBD5E1" font-size="10" font-weight="600">27</text>
+      </g>
+    
+      <g>
+        <text x="610" y="318" fill="#94A3B8" font-size="10.5" font-weight="500">Thu</text>
+        <rect x="644" y="310" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="310" width="32" height="8" rx="4" fill="url(#wdGrad)" />
+        <text x="848" y="318" fill="#CBD5E1" font-size="10" font-weight="600">17</text>
+      </g>
+    
+      <g>
+        <text x="610" y="336" fill="#94A3B8" font-size="10.5" font-weight="500">Fri</text>
+        <rect x="644" y="328" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="328" width="56" height="8" rx="4" fill="url(#wdGrad)" />
+        <text x="848" y="336" fill="#CBD5E1" font-size="10" font-weight="600">30</text>
+      </g>
+    
+      <g>
+        <text x="610" y="354" fill="#F472B6" font-size="10.5" font-weight="700">Sat</text>
+        <rect x="644" y="346" width="196" height="8" rx="4" fill="#131B2E" />
+        <rect x="644" y="346" width="196" height="8" rx="4" fill="url(#peakGrad)" />
+        <text x="848" y="354" fill="#CBD5E1" font-size="10" font-weight="600">105</text>
+      </g>
+    
+
+  <!-- Live Latest Push Spotlight Bar -->
+  <rect x="24" y="398" width="852" height="50" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <circle cx="44" cy="423" r="4" fill="#10B981" class="live-dot" />
+  <text x="56" y="427" fill="#10B981" font-size="10" font-weight="700" letter-spacing="1">LATEST PUSH</text>
+  <rect x="138" y="411" width="66" height="22" rx="6" fill="#111C33" stroke="#94A3B8" stroke-width="0.9" />
+  <text x="171" y="426" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="700" letter-spacing="0.6">CHORE</text>
+  <text x="216" y="427" fill="#38BDF8" font-size="12" font-weight="700">Pratik-dotcom-11</text>
+  <rect x="352" y="411" width="68" height="22" rx="6" fill="#172036" stroke="#334155" stroke-width="1" />
+  <text x="386" y="426" text-anchor="middle" fill="#A855F7" class="mono" font-size="11" font-weight="700">3442a57</text>
+  <text x="432" y="427" fill="#E2E8F0" font-size="11.5" font-weight="500">chore(tracker): update live contribution stats and …</text>
+  <text x="862" y="427" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">Dec 14, 13:06 IST</text>
+</svg>

@@ -848,8 +848,7 @@ function buildLiveTrackerSvg(stats, meta, recentCommits = []) {
 </svg>`;
 }
 
-function buildReadmeLiveSection(stats, recentCommits, meta) {
-  const cacheBust = `${stats.totalContributions}-${stats.todayCount}-${recentCommits[0]?.sha || "0"}-${Date.now()}`;
+function buildReadmeLiveSection(stats, recentCommits, meta, svgFileName = "live-tracker.svg") {
   const commitRows =
     recentCommits.length > 0
       ? recentCommits
@@ -880,7 +879,7 @@ function buildReadmeLiveSection(stats, recentCommits, meta) {
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg?v=${cacheBust}" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/${svgFileName}" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -1011,11 +1010,15 @@ async function main() {
     recentShas: recentCommits.map((c) => c.sha).join(","),
   };
 
+  const revTag = `${stats.totalContributions}-${stats.currentStreak}-${stats.last7Total}-${stats.todayCount}-${recentCommits[0]?.sha || "0"}`.replace(/[^a-zA-Z0-9_-]/g, "");
+  const versionedSvgName = `live-tracker-${revTag}.svg`;
+  const versionedSvgPath = path.join(ASSETS_DIR, versionedSvgName);
+
   const forceUpdate = process.env.FORCE_UPDATE === "true";
-  const readmeHasCacheBust =
+  const readmePointsToCurrentSvg =
     fs.existsSync(README_PATH) &&
-    /src="\.\/assets\/live-tracker\.svg\?v=[^"]+"/.test(fs.readFileSync(README_PATH, "utf8"));
-  const assetsExist = fs.existsSync(trackerSvgPath) && readmeHasCacheBust;
+    fs.readFileSync(README_PATH, "utf8").includes(`./assets/${versionedSvgName}`);
+  const assetsExist = fs.existsSync(trackerSvgPath) && fs.existsSync(versionedSvgPath) && readmePointsToCurrentSvg;
 
   if (!forceUpdate && assetsExist && fs.existsSync(statePath)) {
     try {
@@ -1029,15 +1032,24 @@ async function main() {
     }
   }
 
-  // Write live animated tracker SVG & state snapshot
-  fs.writeFileSync(trackerSvgPath, buildLiveTrackerSvg(stats, meta, recentCommits), "utf8");
+  // Remove stale versioned SVG files so the repo stays clean while every update gets a fresh uncached URL
+  for (const file of fs.readdirSync(ASSETS_DIR)) {
+    if (/^live-tracker-.+\.svg$/.test(file) && file !== versionedSvgName) {
+      fs.unlinkSync(path.join(ASSETS_DIR, file));
+    }
+  }
+
+  // Write live animated tracker SVGs & state snapshot
+  const svgContent = buildLiveTrackerSvg(stats, meta, recentCommits);
+  fs.writeFileSync(trackerSvgPath, svgContent, "utf8");
+  fs.writeFileSync(versionedSvgPath, svgContent, "utf8");
   fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + "\n", "utf8");
 
   // Update README between markers if present
   if (fs.existsSync(README_PATH)) {
     const readme = fs.readFileSync(README_PATH, "utf8");
     const markerRegex = /<!-- LIVE-TRACKER:START -->[\s\S]*?<!-- LIVE-TRACKER:END -->/;
-    const newSection = buildReadmeLiveSection(stats, recentCommits, meta);
+    const newSection = buildReadmeLiveSection(stats, recentCommits, meta, versionedSvgName);
     if (markerRegex.test(readme)) {
       const updated = readme.replace(markerRegex, newSection);
       fs.writeFileSync(README_PATH, updated, "utf8");
