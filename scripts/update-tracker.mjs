@@ -261,6 +261,7 @@ async function fetchPublicCalendarFallback() {
     "User-Agent": `${USERNAME}-live-contribution-tracker`,
     "Cache-Control": "no-cache",
     Pragma: "no-cache",
+    Cookie: `tz=${encodeURIComponent(process.env.GITHUB_TIMEZONE || "Asia/Kolkata")}`,
   };
 
   // Fetch both the rolling year calendar and the current local year calendar so
