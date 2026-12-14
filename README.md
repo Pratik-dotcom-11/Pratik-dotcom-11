@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-297-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-298-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
   <img src="https://img.shields.io/badge/LIVE_STREAK-24_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-115_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-1_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-116_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-2_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg?v=297-1-c72e0c2-1797213722168" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=298-2-27a3db0-1797213954661" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,6 +112,7 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 🐛 fix | fix(tracker): include timezone cookie in GitHub API req… | [`27a3db0`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/27a3db0087d3ef47334cf2e7f73f343e8be51d2d) | 🔥 Dec 14, 07:35 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ⚙️ chore | chore(tracker): update live contribution stats and metr… | [`c72e0c2`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/c72e0c2af536188ecd2218948ee059bdcb9b2c8b) | 🔥 Dec 14, 07:31 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(avatar): improve avatar toggle button layout a… | [`6c6e4ff`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/6c6e4ff05266efb86ac705d090ece35f8c275b12) | Dec 13, 23:50 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | 🐛 fix | fix(avatar): improve image loading and add fallback han… | [`2d348e9`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/2d348e9508391925bf3cff30742e84dc8a211e0f) | Dec 13, 23:41 IST |
@@ -119,12 +120,11 @@
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | chore(readme): update live contribution tracker and act… | [`7c2c59e`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/7c2c59e8bae47993fe69ae178a67d2d0e897902c) | Dec 13, 21:33 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:43 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ♻️ refactor | refactor(tracker): enhance commit classification and up… | [`ef79965`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/ef79965e26c34c649eeb0b3f95d8cbb147a9beb5) | Dec 13, 13:39 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 14, 2026 • 07:32 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 14, 2026 • 07:35 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
