@@ -103,7 +103,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker.svg?v=300-4-9fd08da-1797233585315" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker.svg?v=300-4-9fd08da-1797233739164" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -119,12 +119,12 @@
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(avatar): improve avatar toggle button layout a… | [`6c6e4ff`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/6c6e4ff05266efb86ac705d090ece35f8c275b12) | Dec 13, 23:50 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | 🐛 fix | fix(avatar): improve image loading and add fallback han… | [`2d348e9`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/2d348e9508391925bf3cff30742e84dc8a211e0f) | Dec 13, 23:41 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:43 IST |
+| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:49 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 14, 2026 • 13:03 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 14, 2026 • 13:05 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
