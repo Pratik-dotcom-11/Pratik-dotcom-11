@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-304-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
-  <img src="https://img.shields.io/badge/LIVE_STREAK-25_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-109_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-0_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-307-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/LIVE_STREAK-26_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-112_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-3_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-304-25-109-0-f4d85ff.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-307-26-112-3-c29a649.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,19 +112,19 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(portfolio): remove Subpilot and reindex featur… | [`f4d85ff`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/f4d85ff3eec28aed0caaef8cf53b5720bc566595) | Dec 15, 12:41 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(projects): update project preview images and stage… | [`49d2b5e`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/49d2b5e83eea13754a402752c2a0b61d6a06e0be) | Dec 15, 12:36 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(game): expand stickman run stage width and layout | [`c29a649`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/c29a649bacaf055ecb86d3a465e3007641ba7480) | 🔥 Dec 16, 10:09 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(game): add Pratik name tag above stickman head | [`fb8e976`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fb8e9761802891f570bac2302b8bec2d81c0acb1) | 🔥 Dec 16, 09:50 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(game): add Stickman Run interactive mini-game sect… | [`5057574`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/50575748959ad2d6455ff839a10b56fe6928fa2a) | 🔥 Dec 16, 09:42 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ✨ feat | feat(tracker): add versioned live tracker SVG asset and… | [`8e9a6cb`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/8e9a6cb8e828d0d7a6f25b12d020b2c759b9e27c) | Dec 14, 13:11 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ⚙️ chore | chore(tracker): update live contribution stats and metr… | [`3442a57`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/3442a57122b4eaeb153b0855db29236ce0a05d32) | Dec 14, 13:06 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`9fd08da`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/9fd08da235f2dd14f232e356005cf3c4ffcd445c) | Dec 14, 13:02 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(skills): extract InteractiveMarqueeLane and im… | [`ba3ec58`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/ba3ec58ad66779993bffed783f125329c795e4d9) | Dec 14, 13:01 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:43 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 16, 2026 • 03:21 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 16, 2026 • 15:09 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
