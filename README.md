@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-312-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
-  <img src="https://img.shields.io/badge/LIVE_STREAK-27_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-96_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-315-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/LIVE_STREAK-28_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-49_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
   <img src="https://img.shields.io/badge/TODAY-0_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-312-27-96-0-f80aec0.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-315-28-49-0-fa08ee5.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,9 +112,9 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: remove DeveloperProfileSection component | [`f80aec0`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/f80aec0b5da18ef2c3866bed1410295ec5dcfdef) | Dec 17, 21:51 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ✨ feat | feat(portfolio): integrate developer profile section in… | [`bfbf230`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/bfbf230a02a84b3bb45d6b292c3ec3dc9afd42be) | Dec 17, 21:47 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(projects): modularize project section and add … | [`e2176ac`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/e2176ac8426ddad870ab595b974fdeb6ddb7843a) | Dec 17, 21:37 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(ui): optimize component animations and scroll … | [`fa08ee5`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fa08ee55575cd2c2aec5f2062ae441b973b75374) | Dec 18, 22:19 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize component rendering and active secti… | [`6b1e596`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/6b1e596afc014fc1879c7ef3ff97ee8fbfb16970) | Dec 18, 22:01 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize UI performance and reduce unnecessar… | [`c148db1`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/c148db1a9f85a68b61e6e3e0bbe20d9a60a635c4) | Dec 18, 21:44 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ✨ feat | feat(tracker): add versioned live tracker SVG asset and… | [`8e9a6cb`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/8e9a6cb8e828d0d7a6f25b12d020b2c759b9e27c) | Dec 14, 13:11 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:43 IST |
@@ -124,7 +124,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 18, 2026 • 04:24 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 19, 2026 • 01:20 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
