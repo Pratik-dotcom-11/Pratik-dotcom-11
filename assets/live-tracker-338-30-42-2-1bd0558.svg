@@ -83,20 +83,20 @@
   <!-- Header Left: Live Status & Title -->
   <circle cx="34" cy="34" r="5" fill="#10B981" class="live-dot" filter="url(#neonGlow)" />
   <text x="48" y="38" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1.4">LIVE CONTRIBUTION TRACKER</text>
-  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 20, 2026 • 00:08 IST</tspan></text>
+  <text x="24" y="62" fill="#F8FAFC" font-size="20" font-weight="700">Pratik-dotcom-11 <tspan fill="#64748B" font-size="12.5" font-weight="500">• Synced Dec 20, 2026 • 00:18 IST</tspan></text>
 
   <!-- Header Right: Dynamic Developer Tier + Animated XP Bar -->
   <rect x="652" y="20" width="224" height="52" rx="10" fill="#0F172A" stroke="#312E81" stroke-width="1" />
   <text x="666" y="39" fill="#EC4899" font-size="11" font-weight="700" letter-spacing="1">LVL 4 • HYPER COMMITTER</text>
-  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">336/600</text>
+  <text x="862" y="39" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">338/600</text>
   <rect x="666" y="50" width="196" height="8" rx="4" fill="#1E293B" />
-  <rect x="666" y="50" width="24" height="8" rx="4" fill="url(#xpGrad)" />
+  <rect x="666" y="50" width="25" height="8" rx="4" fill="url(#xpGrad)" />
 
   <!-- KPI Row (4 Glassmorphic Cards) -->
   <!-- KPI 1: Total Contributions -->
   <rect x="24" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#1E3A5F" stroke-width="1" />
   <text x="40" y="111" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">336</text>
+  <text x="40" y="152" fill="#FFFFFF" font-size="34" font-weight="800">338</text>
   <text x="40" y="175" fill="#94A3B8" font-size="11">9 Public Repos • 13 ★ Stars</text>
 
   <!-- KPI 2: Current Streak + Ring -->
@@ -104,31 +104,31 @@
   <text x="256" y="111" fill="#F472B6" font-size="10.5" font-weight="700" letter-spacing="1">ACTIVE STREAK</text>
   <circle cx="288" cy="146" r="22" stroke="#1E293B" stroke-width="5" fill="none" />
   <circle cx="288" cy="146" r="22" stroke="#EC4899" stroke-width="5" fill="none" stroke-linecap="round"
-    stroke-dasharray="138.23" stroke-dashoffset="4.61"
+    stroke-dasharray="138.23" stroke-dashoffset="0.00"
     transform="rotate(-90 288 146)" filter="url(#neonGlow)" />
-  <text x="288" y="152" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="800">29</text>
-  <text x="322" y="142" fill="#F8FAFC" font-size="14" font-weight="700">29 Days</text>
-  <text x="322" y="160" fill="#A855F7" font-size="11" font-weight="600">Best: 29 days</text>
-  <text x="322" y="176" fill="#64748B" font-size="10">Nov 21 – Dec 19</text>
+  <text x="288" y="152" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="800">30</text>
+  <text x="322" y="142" fill="#F8FAFC" font-size="14" font-weight="700">30 Days</text>
+  <text x="322" y="160" fill="#A855F7" font-size="11" font-weight="600">Best: 30 days</text>
+  <text x="322" y="176" fill="#64748B" font-size="10">Nov 21 – Dec 20</text>
 
   <!-- KPI 3: 7-Day Momentum -->
   <rect x="456" y="88" width="202" height="104" rx="12" fill="#0D1426" stroke="#312E81" stroke-width="1" />
   <text x="472" y="111" fill="#A855F7" font-size="10.5" font-weight="700" letter-spacing="1">LAST 7 DAYS</text>
-  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">40 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
-  <text x="472" y="174" fill="#F59E0B" font-size="11" font-weight="600">▼ -67% vs last week</text>
+  <text x="472" y="150" fill="#FFFFFF" font-size="32" font-weight="800">42 <tspan fill="#64748B" font-size="12.5" font-weight="500">commits</tspan></text>
+  <text x="472" y="174" fill="#F59E0B" font-size="11" font-weight="600">▼ -65% vs last week</text>
 
   <!-- KPI 4: Today's Pushes & Daily Goal -->
   <rect x="672" y="88" width="204" height="104" rx="12" fill="#0D1426" stroke="#065F46" stroke-width="1" />
   <text x="688" y="111" fill="#10B981" font-size="10.5" font-weight="700" letter-spacing="1">TODAY'S PROGRESS</text>
-  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">0 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
+  <text x="688" y="146" fill="#FFFFFF" font-size="30" font-weight="800">2 <tspan fill="#64748B" font-size="12" font-weight="500">/ 5 goal</tspan></text>
   <rect x="688" y="157" width="166" height="7" rx="3.5" fill="#1E293B" />
-  <rect x="688" y="157" width="8" height="7" rx="3.5" fill="url(#goalGrad)" />
+  <rect x="688" y="157" width="66" height="7" rx="3.5" fill="url(#goalGrad)" />
   <text x="688" y="180" fill="#94A3B8" font-size="10.5">Peak Day: <tspan fill="#FF9B50" font-weight="700">50</tspan> (Dec 12)</text>
 
   <!-- Bottom Left: 14-Day Commit Pulse Chart -->
   <rect x="24" y="206" width="560" height="178" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <text x="40" y="226" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="0.8">14-DAY COMMIT PULSE</text>
-  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day: <tspan fill="#E2E8F0" font-weight="700">296</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">9.9/d</tspan> • <tspan fill="#10B981" font-weight="600">37d active</tspan></text>
+  <text x="568" y="226" text-anchor="end" fill="#94A3B8" font-size="11">30-Day: <tspan fill="#E2E8F0" font-weight="700">298</tspan> • Avg <tspan fill="#38BDF8" font-weight="700">9.9/d</tspan> • <tspan fill="#10B981" font-weight="600">38d active</tspan></text>
   <line x1="36" y1="346" x2="570" y2="346" stroke="#1E293B" stroke-width="1" />
   
         <g class="bar-group" style="animation-delay:0.00s">
@@ -210,8 +210,8 @@
         </g>
       
         <g class="bar-group" style="animation-delay:0.71s">
-          <rect x="539" y="342" width="21" height="4" rx="4" fill="#1E293B" />
-          
+          <rect x="539" y="334" width="21" height="12" rx="4" fill="url(#goalGrad)" filter="url(#neonGlow)" stroke="#34D399" stroke-width="1" />
+          <text x="549.5" y="328" text-anchor="middle" fill="#10B981" font-size="10" font-weight="800" opacity="0.95">2</text>
           <text x="549.5" y="362" text-anchor="middle" fill="#10B981" font-size="10" font-weight="700">20</text>
         </g>
       
@@ -224,8 +224,8 @@
       <g>
         <text x="610" y="246" fill="#34D399" font-size="10.5" font-weight="700">Sun</text>
         <rect x="644" y="238" width="196" height="8" rx="4" fill="#131B2E" />
-        <rect x="644" y="238" width="126" height="8" rx="4" fill="url(#goalGrad)" />
-        <text x="848" y="246" fill="#CBD5E1" font-size="10" font-weight="600">81</text>
+        <rect x="644" y="238" width="129" height="8" rx="4" fill="url(#goalGrad)" />
+        <text x="848" y="246" fill="#CBD5E1" font-size="10" font-weight="600">83</text>
       </g>
     
       <g>
@@ -275,11 +275,11 @@
   <rect x="24" y="398" width="852" height="50" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
   <circle cx="44" cy="423" r="4" fill="#10B981" class="live-dot" />
   <text x="56" y="427" fill="#10B981" font-size="10" font-weight="700" letter-spacing="1">LATEST PUSH</text>
-  <rect x="138" y="411" width="66" height="22" rx="6" fill="#111C33" stroke="#10B981" stroke-width="0.9" />
-  <text x="171" y="426" text-anchor="middle" fill="#10B981" font-size="9.5" font-weight="700" letter-spacing="0.6">FEAT</text>
-  <text x="216" y="427" fill="#38BDF8" font-size="12" font-weight="700">Orbital</text>
+  <rect x="138" y="411" width="66" height="22" rx="6" fill="#111C33" stroke="#A855F7" stroke-width="0.9" />
+  <text x="171" y="426" text-anchor="middle" fill="#A855F7" font-size="9.5" font-weight="700" letter-spacing="0.6">DOCS</text>
+  <text x="216" y="427" fill="#38BDF8" font-size="12" font-weight="700">Pratik-dotcom-11</text>
   <rect x="352" y="411" width="68" height="22" rx="6" fill="#172036" stroke="#334155" stroke-width="1" />
-  <text x="386" y="426" text-anchor="middle" fill="#A855F7" class="mono" font-size="11" font-weight="700">f50ebb1</text>
-  <text x="432" y="427" fill="#E2E8F0" font-size="11.5" font-weight="500">feat(home): add home landing mode and cosmic cursor</text>
-  <text x="862" y="427" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">Dec 19, 23:58 IST</text>
+  <text x="386" y="426" text-anchor="middle" fill="#A855F7" class="mono" font-size="11" font-weight="700">1bd0558</text>
+  <text x="432" y="427" fill="#E2E8F0" font-size="11.5" font-weight="500">Remove auto-sync details from README</text>
+  <text x="862" y="427" text-anchor="end" fill="#94A3B8" font-size="10.5" font-weight="600">Dec 20, 00:17 IST</text>
 </svg>
