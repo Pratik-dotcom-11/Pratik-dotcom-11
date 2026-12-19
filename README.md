@@ -123,9 +123,6 @@
 
 </div>
 
-<p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 20, 2026 • 00:08 IST</b></sub>
-</p>
 <!-- LIVE-TRACKER:END -->
 
 
