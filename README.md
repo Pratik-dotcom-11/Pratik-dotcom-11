@@ -158,7 +158,7 @@
 </p>
 
 <p align="center">
-  <b>⭐ Keep Exploring| Keep Building | Keep Innovating ⭐</b>
+  <b>⭐ Keep Exploring | Keep Building | Keep Innovating ⭐</b>
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,35:3b82f6,70:8b5cf6,100:ec4899&height=130&section=footer&text=Thanks%20for%20visiting%20my%20developer%20space!&fontSize=20&fontColor=ffffff&animation=twinkling&fontAlignY=68" width="100%" alt="Footer Wave Banner" />
