@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-315-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
-  <img src="https://img.shields.io/badge/LIVE_STREAK-28_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-49_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-0_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-335-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/LIVE_STREAK-29_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-69_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-20_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-315-28-49-0-fa08ee5.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-335-29-69-20-f07b008.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,19 +112,19 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`f07b008`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/f07b0084824e2230703cda646eae2bb73fc4e084) | 🔥 Dec 19, 23:55 IST |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`2467571`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/246757132a56a933db1b8212081929b9add777fb) | 🔥 Dec 19, 23:55 IST |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`c42fc21`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/c42fc21ca7748221e5dcf5e8286e2edfc806b78a) | 🔥 Dec 19, 23:55 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor(styles): wrap custom CSS classes in Tailwind l… | [`4673964`](https://github.com/Pratik-dotcom-11/Orbital/commit/46739642796c242ba4c8b9ee43d669f2f89bfb1d) | 🔥 Dec 19, 23:49 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat: enhance cosmic color palette and shader lighting | [`205ad06`](https://github.com/Pratik-dotcom-11/Orbital/commit/205ad066df7c37fabfb8601cc00ece3caa599b98) | 🔥 Dec 19, 23:37 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat(milkyway): upgrade Milky Way experience with shade… | [`fde0a67`](https://github.com/Pratik-dotcom-11/Orbital/commit/fde0a671a35f2e84dc6c894eb97502eccc7e62a1) | 🔥 Dec 19, 23:26 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(ui): optimize component animations and scroll … | [`fa08ee5`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fa08ee55575cd2c2aec5f2062ae441b973b75374) | Dec 18, 22:19 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize component rendering and active secti… | [`6b1e596`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/6b1e596afc014fc1879c7ef3ff97ee8fbfb16970) | Dec 18, 22:01 IST |
-| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize UI performance and reduce unnecessar… | [`c148db1`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/c148db1a9f85a68b61e6e3e0bbe20d9a60a635c4) | Dec 18, 21:44 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:43 IST |
-| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🚀 push | Polish application motion and page transitions | [`0e4fc0b`](https://github.com/Pratik-dotcom-11/Subpilot/commit/0e4fc0bda5a12e341ccf45606b5a2f2e4117e0e4) | Dec 11, 22:06 IST |
-| [**QuantumHost**](https://github.com/Pratik-dotcom-11/QuantumHost) | 🐛 fix | Finalize intro-gate, fix navigation speed & performance… | [`36494d2`](https://github.com/Pratik-dotcom-11/QuantumHost/commit/36494d257086819008812c4cc5792afa798197f4) | Dec 1, 00:16 IST |
-| [**QuantumHost**](https://github.com/Pratik-dotcom-11/QuantumHost) | ✨ feat | Add project/deployed link renaming, clean project-first… | [`3aa1c52`](https://github.com/Pratik-dotcom-11/QuantumHost/commit/3aa1c52314b0699072a4f7f4bd0f7ef9e3a5fcad) | Nov 30, 23:32 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 19, 2026 • 04:41 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 19, 2026 • 23:56 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
