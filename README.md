@@ -95,15 +95,15 @@
 
 <!-- LIVE-TRACKER:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-338-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
+  <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-342-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
   <img src="https://img.shields.io/badge/LIVE_STREAK-30_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-42_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-2_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-46_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-6_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-338-30-42-2-1bd0558.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-342-30-46-6-5a8d84f.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,19 +112,19 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat(home): add Sagittarius A* stage to landing and her… | [`5a8d84f`](https://github.com/Pratik-dotcom-11/Orbital/commit/5a8d84f84014fde3cc3d7a609e8f0fd5b149ddac) | 🔥 Dec 20, 10:42 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor(interface): simplify cosmic cursor to use nati… | [`9453e17`](https://github.com/Pratik-dotcom-11/Orbital/commit/9453e178a49443ee0c4e1882ce460e0c618e2528) | 🔥 Dec 20, 10:24 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor(ui): remove center dot from cosmic cursor | [`3531ce8`](https://github.com/Pratik-dotcom-11/Orbital/commit/3531ce8f5c25eacd52a79f4b95a9e10cfb3e865f) | 🔥 Dec 20, 10:20 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Remove auto-sync details from README | [`1bd0558`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1bd0558c7a9498d0ff98a5e5d0cf3f1de2f5f6bb) | 🔥 Dec 20, 00:17 IST |
-| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat(mobile): improve mobile responsiveness and camera … | [`b2db760`](https://github.com/Pratik-dotcom-11/Orbital/commit/b2db760aafcff9c2618b87d100f07d0bd7bbc8a6) | 🔥 Dec 20, 00:10 IST |
-| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat(home): add home landing mode and cosmic cursor | [`f50ebb1`](https://github.com/Pratik-dotcom-11/Orbital/commit/f50ebb16982f4d415862769b2533d91529655916) | Dec 19, 23:58 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`f07b008`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/f07b0084824e2230703cda646eae2bb73fc4e084) | Dec 19, 23:55 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`2467571`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/246757132a56a933db1b8212081929b9add777fb) | Dec 19, 23:55 IST |
-| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor(styles): wrap custom CSS classes in Tailwind l… | [`4673964`](https://github.com/Pratik-dotcom-11/Orbital/commit/46739642796c242ba4c8b9ee43d669f2f89bfb1d) | Dec 19, 23:49 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(ui): optimize component animations and scroll … | [`fa08ee5`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fa08ee55575cd2c2aec5f2062ae441b973b75374) | Dec 18, 22:19 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize component rendering and active secti… | [`6b1e596`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/6b1e596afc014fc1879c7ef3ff97ee8fbfb16970) | Dec 18, 22:01 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 20, 2026 • 00:18 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 20, 2026 • 10:48 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
