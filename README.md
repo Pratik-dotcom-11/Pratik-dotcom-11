@@ -97,13 +97,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-354-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
   <img src="https://img.shields.io/badge/LIVE_STREAK-30_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-58_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-18_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-52_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-0_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-354-30-58-18-944b9c5.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-354-30-52-0-944b9c5.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,10 +112,10 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
-| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ⚡ perf | perf(rendering): optimize procedural texture generation… | [`944b9c5`](https://github.com/Pratik-dotcom-11/Orbital/commit/944b9c5d9f8088aaca8474e17a6061539a0ba13a) | 🔥 Dec 20, 13:46 IST |
-| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | 🐛 fix | fix(loading): optimize intro dissolve and shader compil… | [`ab49cf9`](https://github.com/Pratik-dotcom-11/Orbital/commit/ab49cf9d1b92246caf252a5f93af55f3a5f82135) | 🔥 Dec 20, 13:27 IST |
-| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ⚡ perf | perf(intro): cache canvas sprite generation in OrbitalI… | [`a20a757`](https://github.com/Pratik-dotcom-11/Orbital/commit/a20a7576e9441d58b6046ad0c729401672e6d5f7) | 🔥 Dec 20, 13:19 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Remove auto-sync details from README | [`1bd0558`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1bd0558c7a9498d0ff98a5e5d0cf3f1de2f5f6bb) | 🔥 Dec 20, 00:17 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ⚡ perf | perf(rendering): optimize procedural texture generation… | [`944b9c5`](https://github.com/Pratik-dotcom-11/Orbital/commit/944b9c5d9f8088aaca8474e17a6061539a0ba13a) | Dec 20, 13:46 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | 🐛 fix | fix(loading): optimize intro dissolve and shader compil… | [`ab49cf9`](https://github.com/Pratik-dotcom-11/Orbital/commit/ab49cf9d1b92246caf252a5f93af55f3a5f82135) | Dec 20, 13:27 IST |
+| [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ⚡ perf | perf(intro): cache canvas sprite generation in OrbitalI… | [`a20a757`](https://github.com/Pratik-dotcom-11/Orbital/commit/a20a7576e9441d58b6046ad0c729401672e6d5f7) | Dec 20, 13:19 IST |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Remove auto-sync details from README | [`1bd0558`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1bd0558c7a9498d0ff98a5e5d0cf3f1de2f5f6bb) | Dec 20, 00:17 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`f07b008`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/f07b0084824e2230703cda646eae2bb73fc4e084) | Dec 19, 23:55 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`2467571`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/246757132a56a933db1b8212081929b9add777fb) | Dec 19, 23:55 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(ui): optimize component animations and scroll … | [`fa08ee5`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fa08ee55575cd2c2aec5f2062ae441b973b75374) | Dec 18, 22:19 IST |
@@ -124,7 +124,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 20, 2026 • 16:26 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 21, 2026 • 01:28 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
