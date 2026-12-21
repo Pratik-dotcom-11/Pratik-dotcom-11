@@ -116,15 +116,15 @@
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | 🐛 fix | fix(loading): optimize intro dissolve and shader compil… | [`ab49cf9`](https://github.com/Pratik-dotcom-11/Orbital/commit/ab49cf9d1b92246caf252a5f93af55f3a5f82135) | Dec 20, 13:27 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ⚡ perf | perf(intro): cache canvas sprite generation in OrbitalI… | [`a20a757`](https://github.com/Pratik-dotcom-11/Orbital/commit/a20a7576e9441d58b6046ad0c729401672e6d5f7) | Dec 20, 13:19 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Remove auto-sync details from README | [`1bd0558`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1bd0558c7a9498d0ff98a5e5d0cf3f1de2f5f6bb) | Dec 20, 00:17 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`f07b008`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/f07b0084824e2230703cda646eae2bb73fc4e084) | Dec 19, 23:55 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(ui): optimize component animations and scroll … | [`fa08ee5`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/fa08ee55575cd2c2aec5f2062ae441b973b75374) | Dec 18, 22:19 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize component rendering and active secti… | [`6b1e596`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/6b1e596afc014fc1879c7ef3ff97ee8fbfb16970) | Dec 18, 22:01 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor: optimize UI performance and reduce unnecessar… | [`c148db1`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/c148db1a9f85a68b61e6e3e0bbe20d9a60a635c4) | Dec 18, 21:44 IST |
+| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 21, 2026 • 04:53 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 21, 2026 • 08:05 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
