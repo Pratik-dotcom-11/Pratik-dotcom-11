@@ -46,7 +46,7 @@
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated Rainbow Divider" />
 </p>
 
-## 🛠️ Tech Stack & Tools :
+## 🛠️ Tech Stack & Tools 
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=c,py,html,css,js,ts,git,github,vscode,supabase,vercel&perline=11" alt="Tech Stack Icons" />
