@@ -118,13 +118,13 @@
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat(nebula): improve touch navigation and mobile scrol… | [`c322348`](https://github.com/Pratik-dotcom-11/Orbital/commit/c3223485b9f1651d2cc4de0d023c2d0d4b409ab5) | Dec 21, 23:06 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat(navigation): add fullscreen toggle to TopNav | [`de55a41`](https://github.com/Pratik-dotcom-11/Orbital/commit/de55a4129a87a352b4b5140a02bb7b61eaa5927e) | Dec 21, 22:52 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | 📝 docs | docs: add animated SVG hero banner and asset updates | [`0f380e0`](https://github.com/Pratik-dotcom-11/Orbital/commit/0f380e06cecd09bc6311ec40ae0cc021b682ad44) | Dec 21, 22:24 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Remove auto-sync details from README | [`1bd0558`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1bd0558c7a9498d0ff98a5e5d0cf3f1de2f5f6bb) | Dec 20, 00:17 IST |
 | [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): route every plan checkout directly to it… | [`45dd5a0`](https://github.com/Pratik-dotcom-11/Subpilot/commit/45dd5a0865aa36954db7e5037fee4bf9089468c8) | Dec 13, 19:08 IST |
+| [**Subpilot**](https://github.com/Pratik-dotcom-11/Subpilot) | 🐛 fix | fix(payments): harden external merchant checkout and gr… | [`d99ee76`](https://github.com/Pratik-dotcom-11/Subpilot/commit/d99ee76bb5d9705dacaf040c78e348c5c6982f5f) | Dec 13, 18:43 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 23, 2026 • 02:35 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 23, 2026 • 06:47 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
