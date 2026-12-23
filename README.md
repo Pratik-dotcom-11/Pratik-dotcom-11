@@ -97,13 +97,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-366-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
   <img src="https://img.shields.io/badge/LIVE_STREAK-33_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-59_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-2_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-54_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-0_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-366-33-59-2-f356cb7.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-366-33-54-0-f356cb7.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,8 +112,8 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`f356cb7`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/f356cb7f48f4dfda0f65a9dee5d4bf49db87d89d) | 🔥 Dec 23, 21:53 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`1c05532`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1c0553246339113ce6b70277d6321b413660d74d) | 🔥 Dec 23, 21:53 IST |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`f356cb7`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/f356cb7f48f4dfda0f65a9dee5d4bf49db87d89d) | Dec 23, 21:53 IST |
+| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | Update README.md | [`1c05532`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/1c0553246339113ce6b70277d6321b413660d74d) | Dec 23, 21:53 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | 🐛 fix | fix(projects): update flagship project aspect ratio and… | [`d80ef86`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/d80ef86cd7dd4b315180ab09acc8e0e8415ca85d) | Dec 22, 00:09 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(projects): clean up flagship preview gallery d… | [`55d0d20`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/55d0d20d897f96cc3be2e453e1ff572e2531f828) | Dec 22, 00:03 IST |
 | [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | ♻️ refactor | refactor(projects): update ORBITAL project branding and… | [`4361533`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/4361533b07168a165f53e2522aec8ba2e8d9c0ae) | Dec 21, 23:58 IST |
@@ -124,7 +124,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 23, 2026 • 21:54 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 24, 2026 • 02:16 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
