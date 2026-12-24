@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" fill="none">
+  <defs>
+    <!-- Primary horizontal atmospheric gradient matching Pratik's dark indigo / violet / cyan GitHub theme -->
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1200" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="32%" stop-color="#101326" />
+      <stop offset="68%" stop-color="#1E1840" />
+      <stop offset="100%" stop-color="#2D235C" />
+    </linearGradient>
+
+    <!-- Subtle ambient color washes from the dashboard palette (cyan + violet + rose) -->
+    <radialGradient id="glowRight" cx="88%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22" />
+      <stop offset="52%" stop-color="#4F46E5" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowCyan" cx="72%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowPink" cx="18%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Title tint gradient: soft luminous ice-lavender matching the calm contrast of the reference -->
+    <linearGradient id="titleGrad" x1="0" y1="68" x2="0" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5FF" />
+      <stop offset="60%" stop-color="#DDD6FE" />
+      <stop offset="100%" stop-color="#C4B5FD" />
+    </linearGradient>
+
+    <!-- Translucent layered wave fills -->
+    <linearGradient id="waveBack" x1="0" y1="140" x2="1200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.04" />
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.16" />
+    </linearGradient>
+
+    <linearGradient id="waveFront" x1="0" y1="150" x2="1200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.10" />
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.14" />
+    </linearGradient>
+
+    <!-- Very subtle hairline sheen along the bottom edge -->
+    <linearGradient id="bottomEdge" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0" />
+      <stop offset="35%" stop-color="#4F46E5" stop-opacity="0.28" />
+      <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.18" />
+    </linearGradient>
+
+    <clipPath id="bannerClip">
+      <rect x="0" y="0" width="1200" height="220" />
+    </clipPath>
+
+    <style>
+      text {
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      }
+      @keyframes driftBack {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-28px); }
+      }
+      @keyframes driftFront {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(26px); }
+      }
+      .wave-back {
+        animation: driftBack 16s ease-in-out infinite;
+      }
+      .wave-front {
+        animation: driftFront 13s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <!-- Base gradient canvas -->
+    <rect x="0" y="0" width="1200" height="220" fill="url(#bgBase)" />
+    <rect x="0" y="0" width="1200" height="220" fill="url(#glowRight)" />
+    <rect x="0" y="0" width="1200" height="220" fill="url(#glowCyan)" />
+    <rect x="0" y="0" width="1200" height="220" fill="url(#glowPink)" />
+
+    <!-- Subtle intersecting bottom wave layers -->
+    <path class="wave-back" fill="url(#waveBack)" d="M-80,188 C180,198 380,190 640,170 C860,152 1040,156 1280,178 L1280,235 L-80,235 Z" />
+    <path class="wave-front" fill="url(#waveFront)" d="M-80,176 C220,162 460,186 720,200 C940,212 1100,202 1280,192 L1280,235 L-80,235 Z" />
+
+    <!-- Subtle dark depth fade right at bottom edge for clean blend on GitHub dark mode -->
+    <rect x="0" y="218" width="1200" height="2" fill="url(#bottomEdge)" />
+
+    <!-- Centered Name & Subtitle -->
+    <text
+      x="600"
+      y="112"
+      text-anchor="middle"
+      fill="url(#titleGrad)"
+      font-size="60"
+      font-weight="800"
+      letter-spacing="4"
+    >PRATIK GHOSH</text>
+
+    <text
+      x="600"
+      y="150"
+      text-anchor="middle"
+      fill="#C2CBE6"
+      fill-opacity="0.92"
+      font-size="16"
+      font-weight="600"
+      letter-spacing="2"
+    >THE DEVELOPER SPACE • LEARN • BUILD • EVOLVE</text>
+  </g>
+</svg>
