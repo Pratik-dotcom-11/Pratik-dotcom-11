@@ -1047,13 +1047,23 @@ async function main() {
 
   // Update README between markers if present
   if (fs.existsSync(README_PATH)) {
-    const readme = fs.readFileSync(README_PATH, "utf8");
+    let readme = fs.readFileSync(README_PATH, "utf8");
     const markerRegex = /<!-- LIVE-TRACKER:START -->[\s\S]*?<!-- LIVE-TRACKER:END -->/;
     const newSection = buildReadmeLiveSection(stats, recentCommits, meta, versionedSvgName);
     if (markerRegex.test(readme)) {
-      const updated = readme.replace(markerRegex, newSection);
-      fs.writeFileSync(README_PATH, updated, "utf8");
+      readme = readme.replace(markerRegex, newSection);
     }
+    if (fs.existsSync(path.join(ASSETS_DIR, "header-banner.svg"))) {
+      readme = readme.replace(
+        /https:\/\/capsule-render\.vercel\.app\/api\?type=venom[^"]*/,
+        "./assets/header-banner.svg"
+      );
+    }
+    readme = readme.replace(
+      /(capsule-render\.vercel\.app\/api\?type=waving[^"]*fontAlignY=)68\b/,
+      "$176"
+    );
+    fs.writeFileSync(README_PATH, readme, "utf8");
   }
 
   console.log(

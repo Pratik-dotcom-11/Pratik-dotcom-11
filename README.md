@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=venom&color=0:4f46e5,35:9333ea,70:ec4899,100:06b6d4&height=210&section=header&text=PRATIK%20GHOSH&fontSize=50&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=LEARN%20%E2%80%A2%20BUILD%20%E2%80%A2%20EVOLVE&descAlignY=60&descSize=18" width="100%" alt="Pratik Ghosh Header Banner" />
+  <img src="./assets/header-banner.svg" width="100%" alt="Pratik Ghosh Header Banner" />
 </p>
 
 <p align="center">
@@ -99,7 +99,7 @@
   <img src="https://img.shields.io/badge/LIVE_STREAK-35_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
   <img src="https://img.shields.io/badge/LAST_7_DAYS-53_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
   <img src="https://img.shields.io/badge/TODAY-1_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
-  <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
+  <img src="https://img.shields.io/badge/STARS_EARNED-0-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
@@ -124,7 +124,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 25, 2026 • 19:40 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 25, 2026 • 19:44 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
@@ -161,4 +161,4 @@
   <b>⭐ Keep Exploring | Keep Building | Keep Innovating ⭐</b>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,35:3b82f6,70:8b5cf6,100:ec4899&height=130&section=footer&text=Thanks%20for%20visiting%20my%20developer%20space!&fontSize=20&fontColor=ffffff&animation=twinkling&fontAlignY=68" width="100%" alt="Footer Wave Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,35:3b82f6,70:8b5cf6,100:ec4899&height=130&section=footer&text=Thanks%20for%20visiting%20my%20developer%20space!&fontSize=20&fontColor=ffffff&animation=twinkling&fontAlignY=76" width="100%" alt="Footer Wave Banner" />
