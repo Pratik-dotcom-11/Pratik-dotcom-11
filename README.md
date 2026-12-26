@@ -97,13 +97,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/TOTAL_CONTRIBUTIONS-386-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Total Contributions" />
   <img src="https://img.shields.io/badge/LIVE_STREAK-36_DAYS-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Live Streak" />
-  <img src="https://img.shields.io/badge/LAST_7_DAYS-51_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
-  <img src="https://img.shields.io/badge/TODAY-13_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
+  <img src="https://img.shields.io/badge/LAST_7_DAYS-33_COMMITS-06B6D4?style=for-the-badge&logo=githubactions&logoColor=white" alt="Last 7 Days Commits" />
+  <img src="https://img.shields.io/badge/TODAY-0_PUSHES-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Today Pushes" />
   <img src="https://img.shields.io/badge/STARS_EARNED-13-F59E0B?style=for-the-badge&logo=starship&logoColor=white" alt="Stars Earned" />
 </p>
 
 <p align="center">
-  <img src="./assets/live-tracker-386-36-51-13-b10a252.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
+  <img src="./assets/live-tracker-386-36-33-0-b10a252.svg" width="100%" alt="Live GitHub Contribution Tracker HUD" />
 </p>
 
 <h3 align="center">⚡ Live Recent Commits & Pushes</h3>
@@ -112,9 +112,9 @@
 
 | Repository | Type | Latest Commit | SHA | Timestamp (IST) |
 | :--- | :---: | :--- | :---: | :---: |
-| [**TraceIQ**](https://github.com/Pratik-dotcom-11/TraceIQ) | 📝 docs | docs: establish project status, development log, and kn… | [`b10a252`](https://github.com/Pratik-dotcom-11/TraceIQ/commit/b10a252bfaf181a1aa02b1e06b7fc7544c239e52) | 🔥 Dec 26, 22:19 IST |
-| [**TraceIQ**](https://github.com/Pratik-dotcom-11/TraceIQ) | ⚙️ chore | chore(deploy): add Render, Vercel, Docker, CI configs, … | [`1fc83b2`](https://github.com/Pratik-dotcom-11/TraceIQ/commit/1fc83b20a038ee2eada03e1ea73cfafc570dc4d1) | 🔥 Dec 26, 22:15 IST |
-| [**TraceIQ**](https://github.com/Pratik-dotcom-11/TraceIQ) | 🐛 fix | fix(security): add request size limit, fetch concurrenc… | [`db8f64c`](https://github.com/Pratik-dotcom-11/TraceIQ/commit/db8f64c1ad6d6910f43a6f4a09a2ad9de8932b8f) | 🔥 Dec 26, 22:08 IST |
+| [**TraceIQ**](https://github.com/Pratik-dotcom-11/TraceIQ) | 📝 docs | docs: establish project status, development log, and kn… | [`b10a252`](https://github.com/Pratik-dotcom-11/TraceIQ/commit/b10a252bfaf181a1aa02b1e06b7fc7544c239e52) | Dec 26, 22:19 IST |
+| [**TraceIQ**](https://github.com/Pratik-dotcom-11/TraceIQ) | ⚙️ chore | chore(deploy): add Render, Vercel, Docker, CI configs, … | [`1fc83b2`](https://github.com/Pratik-dotcom-11/TraceIQ/commit/1fc83b20a038ee2eada03e1ea73cfafc570dc4d1) | Dec 26, 22:15 IST |
+| [**TraceIQ**](https://github.com/Pratik-dotcom-11/TraceIQ) | 🐛 fix | fix(security): add request size limit, fetch concurrenc… | [`db8f64c`](https://github.com/Pratik-dotcom-11/TraceIQ/commit/db8f64c1ad6d6910f43a6f4a09a2ad9de8932b8f) | Dec 26, 22:08 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor(controls): remove fullscreen toggle from Botto… | [`799468b`](https://github.com/Pratik-dotcom-11/Orbital/commit/799468b8bfaf44c8c91e1e82fb2a3026647ec588) | Dec 25, 20:48 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat: add cinematic procedural sun shaders and corona e… | [`033585c`](https://github.com/Pratik-dotcom-11/Orbital/commit/033585cc63e9d9a0877a744f92cc3a80e8c986cf) | Dec 25, 20:39 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor: remove creator experience mode | [`492bd1a`](https://github.com/Pratik-dotcom-11/Orbital/commit/492bd1a517f0f602d517d44cbc252adf594c12a3) | Dec 25, 20:22 IST |
@@ -124,7 +124,7 @@
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 26, 2026 • 23:48 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 27, 2026 • 03:36 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
