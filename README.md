@@ -119,12 +119,12 @@
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ✨ feat | feat: add cinematic procedural sun shaders and corona e… | [`033585c`](https://github.com/Pratik-dotcom-11/Orbital/commit/033585cc63e9d9a0877a744f92cc3a80e8c986cf) | Dec 25, 20:39 IST |
 | [**Orbital**](https://github.com/Pratik-dotcom-11/Orbital) | ♻️ refactor | refactor: remove creator experience mode | [`492bd1a`](https://github.com/Pratik-dotcom-11/Orbital/commit/492bd1a517f0f602d517d44cbc252adf594c12a3) | Dec 25, 20:22 IST |
 | [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | 📝 docs | chore(readme): update banner, contribution stats, and t… | [`4fe5651`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/4fe56515d2b1bca6cf5b36b57fb566f7dde5f4b9) | Dec 25, 19:45 IST |
-| [**Pratik-dotcom-11**](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11) | ✨ feat | feat(assets): add new AI studio image asset | [`0a5130e`](https://github.com/Pratik-dotcom-11/Pratik-dotcom-11/commit/0a5130e47d8203bf6737624e1c9a585d637ba82b) | Dec 25, 19:39 IST |
+| [**Pratik-Portfolio**](https://github.com/Pratik-dotcom-11/Pratik-Portfolio) | 🐛 fix | fix(projects): update flagship project aspect ratio and… | [`d80ef86`](https://github.com/Pratik-dotcom-11/Pratik-Portfolio/commit/d80ef86cd7dd4b315180ab09acc8e0e8415ca85d) | Dec 22, 00:09 IST |
 
 </div>
 
 <p align="center">
-  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 27, 2026 • 03:36 IST</b></sub>
+  <sub>🟢 <b>Auto-Synced Live</b> on every push &amp; every 15 minutes via GitHub Actions • Last sync: <b>Dec 27, 2026 • 06:56 IST</b></sub>
 </p>
 <!-- LIVE-TRACKER:END -->
 
