@@ -135,7 +135,7 @@
 - 🛠️ Building practical web applications and experimenting with AI-powered features.
 - ⚡ Exploring modern development tools, backend services, and deployment workflows.
 
-## 🎯 Current Goals
+## 🎯 Current Goals :
 
 - 📚 Strengthen my programming fundamentals.
 - 🧩 Improve my full-stack development skills.
