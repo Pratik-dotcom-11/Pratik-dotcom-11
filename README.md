@@ -91,7 +91,7 @@
 
 
 
-## 🏆 Achievements & Experience
+## 🏆 Achievements & Experience :
 
 - 🏅 Participated in **Smart India Hackathon (SIH)** as a first-year engineering student.
 - 🛠️ Building practical web applications and experimenting with AI-powered features.
